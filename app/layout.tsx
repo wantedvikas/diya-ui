@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { Geist_Mono, Hanken_Grotesk } from "next/font/google"
+import { Analytics } from "@vercel/analytics/next"
 
 import "./globals.css"
 import { Header } from "@/site/header"
@@ -42,6 +43,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </p>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   )
