@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "./theme.css";
+@source "../site/generated.ts";
+
+@theme inline {
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--border) transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.shiki-host pre {
+  padding: 1rem 3.5rem 1rem 1.25rem;
+  font-family: var(--font-mono);
+  line-height: 1.65;
+}
+.shiki-host span {
+  color: var(--shiki-light);
+}
+.dark .shiki-host span {
+  color: var(--shiki-dark);
+}

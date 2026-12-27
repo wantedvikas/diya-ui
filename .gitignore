@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+next-env.d.ts
+AGENTS.md
+*.tsbuildinfo
+.DS_Store
+
+# written by npm run registry
+app/theme.css
+registry.json
+public/r
+site/generated.ts
+site/demos
