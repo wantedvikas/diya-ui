@@ -15,13 +15,20 @@
 
 ## Install
 
-You need React and Tailwind CSS v4. If your project does not have shadcn/ui yet, set it up first:
+You need React and Tailwind CSS v4. Run every command inside your project folder. If the project does not have shadcn/ui yet, set it up first:
 
 ```bash
 npx shadcn@latest init
 ```
 
-Then add a component. It is read straight from this repository. The first one also brings the theme, which replaces the colours in your CSS file.
+No project yet? Make a new Next.js one:
+
+```bash
+npx shadcn@latest init -t next -n my-app -d
+cd my-app
+```
+
+Then add a component. It is read straight from this repository. The first one also brings the theme, which replaces the colours in your CSS file. If it asks to replace `button.tsx`, say yes.
 
 ```bash
 npx shadcn@latest add wantedvikas/diya-ui/button

@@ -46,11 +46,14 @@ export default function Page() {
       </header>
 
       <Section id="setup" title="1. Set up shadcn/ui">
-        <p>Skip this if your project already has a <code className="font-mono text-sm">components.json</code> file.</p>
+        <p>Run this inside your project folder. Skip it if the project already has a <code className="font-mono text-sm">components.json</code> file.</p>
         <PackageManager exec="shadcn@latest init" />
+        <p>No project yet? This makes a new Next.js one in a folder called <code className="font-mono text-sm">my-app</code>. Then go into it with <code className="font-mono text-sm whitespace-nowrap">cd my-app</code>.</p>
+        <PackageManager exec="shadcn@latest init -t next -n my-app -d" />
       </Section>
 
       <Section id="add" title="2. Add a component">
+        <p>Run this in the same folder. If it asks to replace <code className="font-mono text-sm">button.tsx</code>, say yes: a new project starts with the plain shadcn/ui button.</p>
         <p>The files come straight from the <a href={repo} className={link}>GitHub repository</a>. The first one you add also brings the theme: the colours for light and dark, and the shadows. It replaces the colours shadcn/ui put in your CSS file.</p>
         <PackageManager exec="shadcn@latest add wantedvikas/diya-ui/button" />
         <p>Or add all {count} at once. If you already have files with the same names, it asks before it replaces them.</p>
