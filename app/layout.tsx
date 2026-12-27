@@ -8,7 +8,7 @@ import { count, repo } from "@/site/nav"
 const sans = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-hanken" })
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-code" })
 
-const site = process.env.REGISTRY_URL ?? "https://wantedvikas.github.io/diya-ui"
+const site = process.env.REGISTRY_URL ?? "https://diya-ui.vercel.app"
 const description = `${count} React components for shadcn/ui. Light and dark, free and open source.`
 
 export const metadata: Metadata = {

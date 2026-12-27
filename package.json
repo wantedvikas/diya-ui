@@ -4,7 +4,7 @@
   "private": true,
   "description": "100 React components for shadcn/ui, in light and dark, under one light.",
   "license": "MIT",
-  "homepage": "https://wantedvikas.github.io/diya-ui",
+  "homepage": "https://diya-ui.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wantedvikas/diya-ui.git"

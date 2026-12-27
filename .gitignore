@@ -11,4 +11,5 @@ app/theme.css
 registry.json
 public/r
 site/generated.ts
-site/demos
+.vercel
+.env*
