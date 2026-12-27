@@ -2057,108 +2057,424 @@
       "type": "registry:block",
       "title": "Every Diya UI component",
       "description": "All 100 components in one go.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui",
+        "lucide-react",
+        "input-otp",
+        "react-day-picker",
+        "qrcode.react",
+        "sonner",
+        "cmdk"
+      ],
       "registryDependencies": [
-        "wantedvikas/diya-ui/theme",
-        "wantedvikas/diya-ui/button",
-        "wantedvikas/diya-ui/button-group",
-        "wantedvikas/diya-ui/copy-button",
-        "wantedvikas/diya-ui/hold-button",
-        "wantedvikas/diya-ui/slide-button",
-        "wantedvikas/diya-ui/speed-dial",
-        "wantedvikas/diya-ui/social-button",
-        "wantedvikas/diya-ui/toggle",
-        "wantedvikas/diya-ui/toggle-group",
-        "wantedvikas/diya-ui/input",
-        "wantedvikas/diya-ui/input-group",
-        "wantedvikas/diya-ui/textarea",
-        "wantedvikas/diya-ui/field",
-        "wantedvikas/diya-ui/checkbox",
-        "wantedvikas/diya-ui/radio-group",
-        "wantedvikas/diya-ui/radio-cards",
-        "wantedvikas/diya-ui/switch",
-        "wantedvikas/diya-ui/slider",
-        "wantedvikas/diya-ui/knob",
-        "wantedvikas/diya-ui/xy-pad",
-        "wantedvikas/diya-ui/number-input",
-        "wantedvikas/diya-ui/password-input",
-        "wantedvikas/diya-ui/phone-input",
-        "wantedvikas/diya-ui/keypad",
-        "wantedvikas/diya-ui/input-otp",
-        "wantedvikas/diya-ui/select",
-        "wantedvikas/diya-ui/multi-select",
-        "wantedvikas/diya-ui/combobox",
-        "wantedvikas/diya-ui/tags-input",
-        "wantedvikas/diya-ui/rating",
-        "wantedvikas/diya-ui/calendar",
-        "wantedvikas/diya-ui/date-picker",
-        "wantedvikas/diya-ui/time-picker",
-        "wantedvikas/diya-ui/file-upload",
-        "wantedvikas/diya-ui/image-picker",
-        "wantedvikas/diya-ui/color-picker",
-        "wantedvikas/diya-ui/gradient-picker",
-        "wantedvikas/diya-ui/text-editor",
-        "wantedvikas/diya-ui/signature-pad",
-        "wantedvikas/diya-ui/card",
-        "wantedvikas/diya-ui/avatar",
-        "wantedvikas/diya-ui/badge",
-        "wantedvikas/diya-ui/badge-group",
-        "wantedvikas/diya-ui/featured-icon",
-        "wantedvikas/diya-ui/kbd",
-        "wantedvikas/diya-ui/separator",
-        "wantedvikas/diya-ui/accordion",
-        "wantedvikas/diya-ui/table",
-        "wantedvikas/diya-ui/tree-view",
-        "wantedvikas/diya-ui/sortable-list",
-        "wantedvikas/diya-ui/stat",
-        "wantedvikas/diya-ui/number-ticker",
-        "wantedvikas/diya-ui/countdown",
-        "wantedvikas/diya-ui/activity-feed",
-        "wantedvikas/diya-ui/message",
-        "wantedvikas/diya-ui/credit-card",
-        "wantedvikas/diya-ui/pricing-card",
-        "wantedvikas/diya-ui/qr-code",
-        "wantedvikas/diya-ui/code-block",
-        "wantedvikas/diya-ui/carousel",
-        "wantedvikas/diya-ui/marquee",
-        "wantedvikas/diya-ui/compare-slider",
-        "wantedvikas/diya-ui/video-player",
-        "wantedvikas/diya-ui/audio-player",
-        "wantedvikas/diya-ui/skeleton",
-        "wantedvikas/diya-ui/line-chart",
-        "wantedvikas/diya-ui/bar-chart",
-        "wantedvikas/diya-ui/pie-chart",
-        "wantedvikas/diya-ui/radar-chart",
-        "wantedvikas/diya-ui/activity-gauge",
-        "wantedvikas/diya-ui/gauge",
-        "wantedvikas/diya-ui/heatmap",
-        "wantedvikas/diya-ui/alert",
-        "wantedvikas/diya-ui/toast",
-        "wantedvikas/diya-ui/progress",
-        "wantedvikas/diya-ui/progress-circle",
-        "wantedvikas/diya-ui/spinner",
-        "wantedvikas/diya-ui/empty-state",
-        "wantedvikas/diya-ui/inline-cta",
-        "wantedvikas/diya-ui/dialog",
-        "wantedvikas/diya-ui/alert-dialog",
-        "wantedvikas/diya-ui/drawer",
-        "wantedvikas/diya-ui/popover",
-        "wantedvikas/diya-ui/tooltip",
-        "wantedvikas/diya-ui/hover-card",
-        "wantedvikas/diya-ui/dropdown-menu",
-        "wantedvikas/diya-ui/context-menu",
-        "wantedvikas/diya-ui/menubar",
-        "wantedvikas/diya-ui/command",
-        "wantedvikas/diya-ui/tabs",
-        "wantedvikas/diya-ui/breadcrumb",
-        "wantedvikas/diya-ui/pagination",
-        "wantedvikas/diya-ui/stepper",
-        "wantedvikas/diya-ui/navbar",
-        "wantedvikas/diya-ui/sidebar",
-        "wantedvikas/diya-ui/resizable",
-        "wantedvikas/diya-ui/page-header",
-        "wantedvikas/diya-ui/section-header",
-        "wantedvikas/diya-ui/section-footer",
-        "wantedvikas/diya-ui/filter-bar"
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/button-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/copy-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/hold-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/slide-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/speed-dial.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/social-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/input-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/textarea.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/radio-cards.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/switch.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/slider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/knob.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/xy-pad.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/number-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/password-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/phone-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/keypad.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/multi-select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/combobox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/tags-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/rating.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/date-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/time-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/file-upload.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/image-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/color-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/gradient-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/text-editor.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/signature-pad.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/avatar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/badge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/badge-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/featured-icon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kbd.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/tree-view.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/sortable-list.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/stat.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/number-ticker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/countdown.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/activity-feed.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/message.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/credit-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/pricing-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/qr-code.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/code-block.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/carousel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/marquee.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/compare-slider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/video-player.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/audio-player.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/line-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/bar-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/pie-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/radar-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/activity-gauge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/gauge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/heatmap.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/alert.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/toast.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/progress.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/progress-circle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/spinner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/empty-state.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/inline-cta.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/drawer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/menubar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/command.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/pagination.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/stepper.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/navbar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/resizable.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/page-header.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/section-header.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/section-footer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/filter-bar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/chart-parts.tsx",
+          "type": "registry:ui"
+        }
       ]
     }
   ]
