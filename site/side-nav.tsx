@@ -16,7 +16,7 @@ export function SideNav() {
         <div key={group.name} className="grid slide-track gap-0.5 before:rounded-md before:bg-card before:raised-1">
           <p className="px-3 pb-1 text-[13px] font-medium">{group.name}</p>
           {group.items.map(({ slug, title }) => (
-            <Link key={slug} href={`/components/${slug}/`} aria-current={path.replace(/\/$/, "") === `/components/${slug}` ? "page" : undefined} className={row}>
+            <Link key={slug} href={`/components/${slug}/`} prefetch={false} aria-current={path.replace(/\/$/, "") === `/components/${slug}` ? "page" : undefined} className={row}>
               {title}
             </Link>
           ))}

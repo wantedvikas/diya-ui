@@ -22,7 +22,7 @@ export function Gallery() {
                 </div>
               </div>
               {/* The link covers the card instead of wrapping it: some previews have links of their own. */}
-              <Link href={`/components/${slug}/`} className="rounded-lg text-sm after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring">
+              <Link href={`/components/${slug}/`} prefetch={false} className="rounded-lg text-sm after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring">
                 {title}
               </Link>
             </div>
