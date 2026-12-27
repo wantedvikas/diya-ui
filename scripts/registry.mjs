@@ -1,13 +1,13 @@
 // Reads components/ui, demos and registry/meta.mjs, then writes:
 //   app/theme.css        the theme for this site and for manual installs
-//   registry.json        input for "shadcn build"
-//   public/r/*.json      what "npx shadcn add <url>" downloads
+//   registry.json        what "npx shadcn add wantedvikas/diya-ui/<name>" reads on GitHub, so commit it
+//   public/r/*.json      the same items for the older https://diya-ui.vercel.app/r/<name>.json commands
 //   site/generated.ts    source code, demo loaders and dependency lists for the docs pages
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { css, cssVars, toCss } from "../registry/theme.mjs"
 import { components, parts } from "../registry/meta.mjs"
 
-const HOME = process.env.REGISTRY_URL ?? "https://diya-ui.vercel.app"
+const REPO = "wantedvikas/diya-ui"
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8")
 const write = (p, s) => writeFileSync(new URL(`../${p}`, import.meta.url), s)
 const fail = (m) => { console.error(`registry: ${m}`); process.exit(1) }
@@ -34,6 +34,8 @@ const withSource = (c) => {
   return { ...c, source, ...deps(source) }
 }
 const items = components.map(withSource)
+const ui = [...items, ...parts.map(withSource)]
+const files = (i) => [{ path: `components/ui/${i.slug}.tsx`, content: i.source, type: "registry:ui" }]
 
 const theme = {
   $schema: "https://ui.shadcn.com/schema/registry-item.json",
@@ -43,18 +45,21 @@ const theme = {
 }
 const registry = [
   theme,
-  ...[...items, ...parts.map(withSource)].map((i) => ({
+  ...ui.map((i) => ({
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: i.slug, type: "registry:ui", title: i.title, description: i.description,
     dependencies: i.npm,
-    registryDependencies: ["theme", ...i.local].map((d) => `${HOME}/r/${d}.json`),
-    files: [{ path: `components/ui/${i.slug}.tsx`, content: i.source, type: "registry:ui" }],
+    registryDependencies: ["theme", ...i.local].map((d) => `${REPO}/${d}`),
+    files: files(i),
   })),
   {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: "all", type: "registry:block", title: "Every Diya UI component",
     description: `All ${items.length} components in one go.`,
-    registryDependencies: ["theme", ...slugs].map((d) => `${HOME}/r/${d}.json`),
+    // Lists the files itself: 100 dependencies would be 100 separate lookups on GitHub.
+    dependencies: [...new Set(ui.flatMap((i) => i.npm))],
+    registryDependencies: [`${REPO}/theme`],
+    files: ui.flatMap(files),
   },
 ]
 
@@ -62,7 +67,7 @@ const out = new URL("../public/r/", import.meta.url)
 if (existsSync(out)) rmSync(out, { recursive: true })
 mkdirSync(out, { recursive: true })
 for (const item of registry) write(`public/r/${item.name}.json`, JSON.stringify(item, null, 2))
-const index = { $schema: "https://ui.shadcn.com/schema/registry.json", name: "diya-ui", homepage: HOME, items: registry.map(({ $schema, ...i }) => ({ ...i, files: i.files?.map(({ content, ...f }) => f) })) }
+const index = { $schema: "https://ui.shadcn.com/schema/registry.json", name: "diya-ui", homepage: `https://github.com/${REPO}`, items: registry.map(({ $schema, ...i }) => ({ ...i, files: i.files?.map(({ content, ...f }) => f) })) }
 write("registry.json", JSON.stringify(index, null, 2) + "\n")
 write("public/r/registry.json", JSON.stringify(index, null, 2))
 write("app/theme.css", toCss())
@@ -78,7 +83,5 @@ ${demos.map((d, i) => `  { id: ${JSON.stringify(d.id)}, slug: ${JSON.stringify(d
 ]
 
 export const items = ${JSON.stringify(items, null, 2)}
-
-export const home = ${JSON.stringify(HOME)}
 `)
 console.log(`registry: ${items.length} components, ${demos.length} demos`)

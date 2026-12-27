@@ -5,8 +5,7 @@ import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import { Code } from "@/site/code"
-import { home } from "@/site/generated"
-import { count } from "@/site/nav"
+import { count, repo } from "@/site/nav"
 import { PackageManager } from "@/site/package-manager"
 
 export const metadata: Metadata = { title: "Install", description: "Add Diya UI to a Next.js, Vite or any other React project with Tailwind CSS v4." }
@@ -14,11 +13,6 @@ export const metadata: Metadata = { title: "Install", description: "Add Diya UI 
 const file = (path: string) => readFileSync(join(process.cwd(), path), "utf8")
 const link = "underline underline-offset-4"
 
-const registries = `{
-  "registries": {
-    "@diya": "${home}/r/{name}.json"
-  }
-}`
 const usage = `import { Button } from "@/components/ui/button"
 
 export default function Page() {
@@ -57,20 +51,14 @@ export default function Page() {
       </Section>
 
       <Section id="add" title="2. Add a component">
-        <p>The first one you add also brings the theme: the colours for light and dark, and the shadows. It replaces the colours shadcn/ui put in your CSS file.</p>
-        <PackageManager exec={`shadcn@latest add ${home}/r/button.json`} />
+        <p>The files come straight from the <a href={repo} className={link}>GitHub repository</a>. The first one you add also brings the theme: the colours for light and dark, and the shadows. It replaces the colours shadcn/ui put in your CSS file.</p>
+        <PackageManager exec="shadcn@latest add wantedvikas/diya-ui/button" />
         <p>Or add all {count} at once. If you already have files with the same names, it asks before it replaces them.</p>
-        <PackageManager exec={`shadcn@latest add ${home}/r/all.json`} />
+        <PackageManager exec="shadcn@latest add wantedvikas/diya-ui/all" />
       </Section>
 
       <Section id="use" title="3. Use it">
         <Code code={usage} />
-      </Section>
-
-      <Section id="short" title="Shorter commands">
-        <p>Add this to <code className="font-mono text-sm">components.json</code>, then every component is one short name away.</p>
-        <Code code={registries} lang="json" title="components.json" />
-        <PackageManager exec="shadcn@latest add @diya/knob" />
       </Section>
 
       <Section id="dark" title="Dark mode">

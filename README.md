@@ -21,16 +21,16 @@ You need React and Tailwind CSS v4. If your project does not have shadcn/ui yet,
 npx shadcn@latest init
 ```
 
-Then add a component. The first one also brings the theme, which replaces the colours in your CSS file.
+Then add a component. It is read straight from this repository. The first one also brings the theme, which replaces the colours in your CSS file.
 
 ```bash
-npx shadcn@latest add https://diya-ui.vercel.app/r/button.json
+npx shadcn@latest add wantedvikas/diya-ui/button
 ```
 
 Or add everything:
 
 ```bash
-npx shadcn@latest add https://diya-ui.vercel.app/r/all.json
+npx shadcn@latest add wantedvikas/diya-ui/all
 ```
 
 With pnpm use `pnpm dlx`, with yarn `yarn dlx`, and with bun `bunx --bun` in place of `npx`. Every component page also has the full file to copy by hand.

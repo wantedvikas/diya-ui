@@ -17,3 +17,4 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run typecheck
+      - run: git diff --exit-code registry.json # shadcn reads this file from GitHub, so it must be up to date

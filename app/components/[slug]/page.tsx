@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Code } from "@/site/code"
-import { demos, home, items } from "@/site/generated"
+import { demos, items } from "@/site/generated"
 import { PackageManager } from "@/site/package-manager"
 import { Preview } from "@/site/preview"
 
@@ -54,7 +54,7 @@ export default async function Page({ params }: Props) {
             <TabsTrigger value="manual">Manual</TabsTrigger>
           </TabsList>
           <TabsContent value="cli" className="grid grid-cols-[minmax(0,1fr)] gap-4">
-            <PackageManager exec={`shadcn@latest add ${home}/r/${slug}.json`} />
+            <PackageManager exec={`shadcn@latest add wantedvikas/diya-ui/${slug}`} />
             <p className="text-muted-foreground">
               Adds the file to your project, with the theme and anything else it needs. New to shadcn/ui?{" "}
               <Link href="/docs/" className="underline underline-offset-4">Set up your project first</Link>.
