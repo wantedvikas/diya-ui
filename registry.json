@@ -1,0 +1,2165 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "diya-ui",
+  "homepage": "https://github.com/wantedvikas/diya-ui",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Diya UI theme",
+      "description": "Light and dark colours, plus the raised, carved and floating surfaces that all follow one light.",
+      "cssVars": {
+        "theme": {
+          "ease-spring": "cubic-bezier(.3, 1.1, .4, 1)",
+          "animate-pop-in": "pop-in 160ms cubic-bezier(.2,.8,.2,1)",
+          "animate-pop-out": "pop-out 110ms ease-in forwards",
+          "animate-fade-in": "fade-in 160ms ease-out",
+          "animate-fade-out": "fade-out 140ms ease-in forwards",
+          "animate-slide-in": "slide-in 280ms cubic-bezier(.2,.8,.2,1)",
+          "animate-slide-out": "slide-out 200ms ease-in forwards",
+          "animate-expand": "expand 200ms ease-out",
+          "animate-collapse": "collapse 180ms ease-out",
+          "animate-sweep": "sweep 1.3s ease-in-out infinite",
+          "animate-spring-in": "spring-in 160ms ease-out",
+          "animate-draw": "draw 260ms ease-out",
+          "animate-trace": "draw 900ms cubic-bezier(.3,.7,.2,1)",
+          "animate-flip-top": "flip-top 240ms ease-in",
+          "animate-flip-bottom": "flip-bottom 240ms ease-out 240ms backwards",
+          "animate-marquee": "marquee 24s linear infinite",
+          "animate-grow": "grow 500ms cubic-bezier(.2,.8,.2,1) backwards"
+        },
+        "light": {
+          "background": "#E9E8E5",
+          "foreground": "#1C1B1A",
+          "card": "#F8F7F5",
+          "card-foreground": "#1C1B1A",
+          "popover": "#FAF9F7",
+          "popover-foreground": "#1C1B1A",
+          "primary": "#242322",
+          "primary-foreground": "#FAFAF8",
+          "secondary": "#DEDCD8",
+          "secondary-foreground": "#1C1B1A",
+          "muted": "#DEDCD8",
+          "muted-foreground": "#5E5C58",
+          "accent": "#EDECE9",
+          "accent-foreground": "#1C1B1A",
+          "destructive": "#B3261E",
+          "success": "#1C6B3C",
+          "warning": "#7A4F00",
+          "border": "#D4D2CD",
+          "input": "#D4D2CD",
+          "ring": "#1C1B1A",
+          "chart-1": "#C94208",
+          "chart-2": "#2B6CC4",
+          "chart-3": "#A07000",
+          "chart-4": "#17805F",
+          "lit": "#C94208",
+          "lit-foreground": "#FFFFFF",
+          "well": "#DDDBD7",
+          "knob": "#FBFBF9",
+          "panel": "#F0EFEC",
+          "hi": "#FFFFFF",
+          "low": "rgba(28, 28, 20, 0.06)",
+          "rim": "rgba(28, 28, 20, 0.1)",
+          "shade": "rgba(28, 28, 20, 0.1)",
+          "cut": "rgba(28, 28, 20, 0.17)",
+          "lip": "rgba(255, 255, 255, 0.85)",
+          "radius": "0.65rem"
+        },
+        "dark": {
+          "background": "#181716",
+          "foreground": "#EEEDEA",
+          "card": "#282726",
+          "card-foreground": "#EEEDEA",
+          "popover": "#282726",
+          "popover-foreground": "#EEEDEA",
+          "primary": "#EEEDEA",
+          "primary-foreground": "#1C1B1A",
+          "secondary": "#32302F",
+          "secondary-foreground": "#EEEDEA",
+          "muted": "#32302F",
+          "muted-foreground": "#A6A39E",
+          "accent": "#363433",
+          "accent-foreground": "#EEEDEA",
+          "destructive": "#FF8A7D",
+          "success": "#62C98D",
+          "warning": "#E3B454",
+          "border": "#403E3B",
+          "input": "#403E3B",
+          "ring": "#EEEDEA",
+          "chart-1": "#F0682A",
+          "chart-2": "#5590E6",
+          "chart-3": "#B98312",
+          "chart-4": "#2E9E70",
+          "lit": "#FF7433",
+          "lit-foreground": "#1F0E04",
+          "well": "#100F0E",
+          "knob": "#E4E4E0",
+          "panel": "#1F1E1D",
+          "hi": "rgba(255, 255, 255, 0.12)",
+          "low": "rgba(0, 0, 0, 0.3)",
+          "rim": "rgba(0, 0, 0, 0.6)",
+          "shade": "rgba(0, 0, 0, 0.34)",
+          "cut": "rgba(0, 0, 0, 0.7)",
+          "lip": "rgba(255, 255, 255, 0.09)"
+        }
+      },
+      "css": {
+        "@layer base": {
+          ":root": {
+            "--lx": "-0.26",
+            "--ly": "-0.97",
+            "--depth": "1"
+          }
+        },
+        "@utility raised-*": {
+          "--e": "calc(--value(integer) * 1px * var(--depth))",
+          "box-shadow": "inset calc(var(--lx) * -1 * 1px) calc(var(--ly) * -1 * 1px) 0px var(--hi), inset calc(var(--lx) * -1 * -1px) calc(var(--ly) * -1 * -1px) 0px var(--low), 0px 0px 0px 1px var(--rim), calc(var(--lx) * -1 * 1px) calc(var(--ly) * -1 * 1px) 1px var(--shade), calc(var(--lx) * -1 * var(--e)) calc(var(--ly) * -1 * var(--e)) calc(var(--e) * 1.6) var(--shade), calc(var(--lx) * -1 * calc(var(--e) * 3)) calc(var(--ly) * -1 * calc(var(--e) * 3)) calc(var(--e) * 5) calc(var(--e) * -1) var(--shade)"
+        },
+        "@utility pressed-*": {
+          "translate": "calc(var(--lx) * -0.5px * --value(integer)) calc(var(--ly) * -0.5px * --value(integer))",
+          "box-shadow": "inset calc(var(--lx) * -1 * 2px) calc(var(--ly) * -1 * 2px) 4px var(--cut), inset calc(var(--lx) * -1 * -1px) calc(var(--ly) * -1 * -1px) 0px transparent, 0px 0px 0px 1px var(--rim), 0px 0px 0px 0px transparent, 0px 0px 0px 0px transparent, 0px 0px 0px 0px transparent"
+        },
+        "@utility carved": {
+          "box-shadow": "inset calc(var(--lx) * -1 * 1px) calc(var(--ly) * -1 * 1px) 2px var(--cut), inset calc(var(--lx) * -1 * 3px) calc(var(--ly) * -1 * 3px) 6px var(--low), 0px 0px 0px 1px var(--rim), calc(var(--lx) * -1 * 1px) calc(var(--ly) * -1 * 1px) 0px 1px var(--lip), 0px 0px 0px 0px transparent, 0px 0px 0px 0px transparent"
+        },
+        "@utility floating": {
+          "box-shadow": "inset calc(var(--lx) * -1 * 1px) calc(var(--ly) * -1 * 1px) 0px var(--hi), 0px 0px 0px 1px var(--rim), calc(var(--lx) * -1 * 4px) calc(var(--ly) * -1 * 4px) 8px var(--shade), calc(var(--lx) * -1 * 18px) calc(var(--ly) * -1 * 18px) 40px -8px var(--cut)"
+        },
+        "@utility slide-track": {
+          "position": "relative",
+          "anchor-scope": "--on",
+          "&::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "position-anchor": "--on",
+            "opacity": "0",
+            "top": "anchor(top)",
+            "right": "anchor(right)",
+            "bottom": "anchor(bottom)",
+            "left": "anchor(left)",
+            "transition": "top 280ms var(--ease-spring), right 280ms var(--ease-spring), bottom 280ms var(--ease-spring), left 280ms var(--ease-spring), opacity 120ms"
+          },
+          "&:has(> [data-on], > [data-state=on], > [data-state=active], > [aria-current=page])::before": {
+            "opacity": "1"
+          }
+        },
+        "@utility slide-on": {
+          "anchor-name": "--on"
+        },
+        "@media (prefers-reduced-motion: no-preference)": {
+          "@keyframes pop-in": {
+            "from": {
+              "opacity": "0",
+              "transform": "translateY(4px) scale(.97)"
+            }
+          },
+          "@keyframes pop-out": {
+            "to": {
+              "opacity": "0",
+              "transform": "scale(.97)"
+            }
+          },
+          "@keyframes fade-in": {
+            "from": {
+              "opacity": "0"
+            }
+          },
+          "@keyframes fade-out": {
+            "to": {
+              "opacity": "0"
+            }
+          },
+          "@keyframes slide-in": {
+            "from": {
+              "transform": "var(--slide)"
+            }
+          },
+          "@keyframes slide-out": {
+            "to": {
+              "transform": "var(--slide)"
+            }
+          },
+          "@keyframes spring-in": {
+            "from": {
+              "opacity": "0",
+              "transform": "scale(.7)"
+            }
+          },
+          "@keyframes sweep": {
+            "from": {
+              "left": "-40%"
+            },
+            "to": {
+              "left": "100%"
+            }
+          },
+          "@keyframes draw": {
+            "from": {
+              "stroke-dashoffset": "1"
+            }
+          },
+          "@keyframes grow": {
+            "from": {
+              "transform": "scaleY(0)"
+            }
+          },
+          "@keyframes flip-top": {
+            "from": {
+              "transform": "rotateX(0deg)"
+            },
+            "to": {
+              "transform": "rotateX(-90deg)"
+            }
+          },
+          "@keyframes flip-bottom": {
+            "from": {
+              "transform": "rotateX(90deg)"
+            },
+            "to": {
+              "transform": "rotateX(0deg)"
+            }
+          },
+          "@keyframes marquee": {
+            "to": {
+              "transform": "translateX(-100%)"
+            }
+          },
+          "@keyframes expand": {
+            "from": {
+              "height": "0"
+            },
+            "to": {
+              "height": "var(--h)"
+            }
+          },
+          "@keyframes collapse": {
+            "from": {
+              "height": "var(--h)"
+            },
+            "to": {
+              "height": "0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A key you can press. It moves down when you do.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Related buttons joined into one slab.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies text and confirms it with a tick.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold button",
+      "description": "Runs only after you hold it down, for things that cannot be undone.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/hold-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slide-button",
+      "type": "registry:ui",
+      "title": "Slide button",
+      "description": "Drag the key to the end to confirm. Letting go early sends it back.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slide-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "speed-dial",
+      "type": "registry:ui",
+      "title": "Speed dial",
+      "description": "One round button that opens a few more.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/speed-dial.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "social-button",
+      "type": "registry:ui",
+      "title": "Social button",
+      "description": "Sign-in buttons for Google, GitHub, X, Discord and Figma.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/social-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A key that stays down while it is on.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "Pick one view or several from a row, like a segmented control.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single line of text.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "An input with icons, text or buttons in the same box.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/input"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Longer text. The box grows as you type.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Label, hint and error message wired to one control.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "On, off, or partly on.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "One choice from a short list.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-cards",
+      "type": "registry:ui",
+      "title": "Radio cards",
+      "description": "One choice from a few options that need a line of explanation.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radio-cards.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turns one setting on or off at once.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Pick a number or a range by dragging. Works upright too.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "knob",
+      "type": "registry:ui",
+      "title": "Knob",
+      "description": "A dial you turn by dragging around it or with the arrow keys.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/knob.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "xy-pad",
+      "type": "registry:ui",
+      "title": "XY pad",
+      "description": "Two sliders in one: drag the puck across and up.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/xy-pad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number input",
+      "description": "Type a number or step it with the buttons and arrow keys.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password input",
+      "description": "A password you can look at, with a list of what it still needs.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/input-group"
+      ],
+      "files": [
+        {
+          "path": "components/ui/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone input",
+      "description": "Country code and number in one box. Groups the digits while you type.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/input-group"
+      ],
+      "files": [
+        {
+          "path": "components/ui/phone-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "keypad",
+      "type": "registry:ui",
+      "title": "Keypad",
+      "description": "Number keys for a PIN or an amount.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/keypad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Verification code",
+      "description": "One box per digit, with paste and SMS autofill.",
+      "dependencies": [
+        "input-otp"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Pick one option from a menu.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "Multi select",
+      "description": "Pick several options, with search.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/badge",
+        "wantedvikas/diya-ui/command",
+        "wantedvikas/diya-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/ui/multi-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A select you can search by typing.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/command",
+        "wantedvikas/diya-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "title": "Tags input",
+      "description": "Type and press Enter to add tags. Paste a comma list to add many.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tags-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Stars to give a score, or to show an average.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month to pick a day or a range from.",
+      "dependencies": [
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "A calendar behind a button, for one date or a range.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/calendar",
+        "wantedvikas/diya-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time picker",
+      "description": "Wheels for hours and minutes that you scroll or step.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "Drop files or browse, with type and size limits.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-picker",
+      "type": "registry:ui",
+      "title": "Image picker",
+      "description": "Choose from your images or add your own.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/image-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color picker",
+      "description": "Shade, hue and hex code in one panel.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/input"
+      ],
+      "files": [
+        {
+          "path": "components/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gradient-picker",
+      "type": "registry:ui",
+      "title": "Gradient picker",
+      "description": "Build a linear gradient from colour stops.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/color-picker",
+        "wantedvikas/diya-ui/slider"
+      ],
+      "files": [
+        {
+          "path": "components/ui/gradient-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text-editor",
+      "type": "registry:ui",
+      "title": "Text editor",
+      "description": "Bold, lists, quotes and links. Gives you HTML.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/text-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "Signature pad",
+      "description": "Sign with a finger, a pen or the mouse. Gives you SVG.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/signature-pad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A plate for related content.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A photo or initials, on its own or in a stack.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short label for a state or a count.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge-group",
+      "type": "registry:ui",
+      "title": "Badge group",
+      "description": "A badge and a sentence, for a short announcement.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/badge-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "featured-icon",
+      "type": "registry:ui",
+      "title": "Featured icon",
+      "description": "An icon in a small box, to open a card or a dialog.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/featured-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A keyboard key, for shortcuts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin line between things, with an optional label.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Questions that open to show their answers.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Rows and columns, with sortable headers.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree view",
+      "description": "Folders and files you can open with the mouse or the arrow keys.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "Sortable list",
+      "description": "Rows you drag into order, or move with the arrow keys.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sortable-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One number, what it is, and how it changed.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/stat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "Number ticker",
+      "description": "A number whose digits roll to the new value.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/number-ticker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "description": "Time left on a flip clock.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/countdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "activity-feed",
+      "type": "registry:ui",
+      "title": "Activity feed",
+      "description": "What happened, who did it, and when.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/activity-feed.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Chat bubbles for both sides, with a sign for typing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "credit-card",
+      "type": "registry:ui",
+      "title": "Credit card",
+      "description": "A payment card preview. Shows only what you pass in.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/credit-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pricing-card",
+      "type": "registry:ui",
+      "title": "Pricing card",
+      "description": "One plan with its price and what is in it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pricing-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR code",
+      "description": "Turns text or a link into a code that scans.",
+      "dependencies": [
+        "qrcode.react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code with a title, line numbers and a copy button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/copy-button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides you swipe or step through.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "A row that keeps moving and stops under the mouse.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/marquee.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "compare-slider",
+      "type": "registry:ui",
+      "title": "Compare slider",
+      "description": "Before and after, with a handle between them.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/compare-slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:ui",
+      "title": "Video player",
+      "description": "A video with play, seek, sound and full screen controls.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/slider"
+      ],
+      "files": [
+        {
+          "path": "components/ui/video-player.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio player",
+      "description": "A track with play, mute and a wave you can seek in.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/audio-player.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Holds the place of content that is loading.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "Change over time, for one or more series.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/line-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "Compare amounts side by side.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart",
+      "type": "registry:ui",
+      "title": "Pie chart",
+      "description": "Parts of a whole, up to four, as a ring.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pie-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:ui",
+      "title": "Radar chart",
+      "description": "Several scores for one or two things.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "activity-gauge",
+      "type": "registry:ui",
+      "title": "Activity gauge",
+      "description": "Rings that fill towards a goal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/activity-gauge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gauge",
+      "type": "registry:ui",
+      "title": "Gauge",
+      "description": "A needle on a half circle, for a value with a normal range.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/gauge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:ui",
+      "title": "Heatmap",
+      "description": "One square per day, with a stronger colour when there was more.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message that stays on the page.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A short message that comes and goes on its own.",
+      "dependencies": [
+        "lucide-react",
+        "sonner"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How far along a task is, as a bar.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-circle",
+      "type": "registry:ui",
+      "title": "Progress circle",
+      "description": "How far along a task is, as a ring.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/progress-circle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Something is loading.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "What to show when there is nothing yet.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-cta",
+      "type": "registry:ui",
+      "title": "Inline CTA",
+      "description": "Asks for one action in the middle of a page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/featured-icon"
+      ],
+      "files": [
+        {
+          "path": "components/ui/inline-cta.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window on top of the page that needs an answer.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "A question that must be answered. A click outside does not close it.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Extra content next to the thing you clicked.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A name or hint on hover and focus.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover card",
+      "description": "A preview of a link while the mouse is on it.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "Actions behind a button.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "Actions on right click or long press.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "File, Edit, View: menus in a row, like a desktop app.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command menu",
+      "description": "Search for a page or an action from the keyboard.",
+      "dependencies": [
+        "cmdk",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/dialog"
+      ],
+      "files": [
+        {
+          "path": "components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switch between views in the same place.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Where this page sits, with links back up.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Move through pages of results.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Where you are in a set of steps.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:ui",
+      "title": "Navbar",
+      "description": "The bar at the top, with a menu on small screens.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/drawer"
+      ],
+      "files": [
+        {
+          "path": "components/ui/navbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Main navigation down the side.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Two areas with an edge you can drag.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page header",
+      "description": "Title of the page, with a line of context and actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/page-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "section-header",
+      "type": "registry:ui",
+      "title": "Section header",
+      "description": "Title of one part of a page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/section-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "section-footer",
+      "type": "registry:ui",
+      "title": "Section footer",
+      "description": "The last row of a card or form, for a link and buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/section-footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter bar",
+      "description": "Search, filters you can remove, and a sort menu in one row.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/input-group"
+      ],
+      "files": [
+        {
+          "path": "components/ui/filter-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-parts",
+      "type": "registry:ui",
+      "title": "Chart parts",
+      "description": "Axis, tooltip, legend and table shared by the charts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/chart-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:block",
+      "title": "Every Diya UI component",
+      "description": "All 100 components in one go.",
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/button-group",
+        "wantedvikas/diya-ui/copy-button",
+        "wantedvikas/diya-ui/hold-button",
+        "wantedvikas/diya-ui/slide-button",
+        "wantedvikas/diya-ui/speed-dial",
+        "wantedvikas/diya-ui/social-button",
+        "wantedvikas/diya-ui/toggle",
+        "wantedvikas/diya-ui/toggle-group",
+        "wantedvikas/diya-ui/input",
+        "wantedvikas/diya-ui/input-group",
+        "wantedvikas/diya-ui/textarea",
+        "wantedvikas/diya-ui/field",
+        "wantedvikas/diya-ui/checkbox",
+        "wantedvikas/diya-ui/radio-group",
+        "wantedvikas/diya-ui/radio-cards",
+        "wantedvikas/diya-ui/switch",
+        "wantedvikas/diya-ui/slider",
+        "wantedvikas/diya-ui/knob",
+        "wantedvikas/diya-ui/xy-pad",
+        "wantedvikas/diya-ui/number-input",
+        "wantedvikas/diya-ui/password-input",
+        "wantedvikas/diya-ui/phone-input",
+        "wantedvikas/diya-ui/keypad",
+        "wantedvikas/diya-ui/input-otp",
+        "wantedvikas/diya-ui/select",
+        "wantedvikas/diya-ui/multi-select",
+        "wantedvikas/diya-ui/combobox",
+        "wantedvikas/diya-ui/tags-input",
+        "wantedvikas/diya-ui/rating",
+        "wantedvikas/diya-ui/calendar",
+        "wantedvikas/diya-ui/date-picker",
+        "wantedvikas/diya-ui/time-picker",
+        "wantedvikas/diya-ui/file-upload",
+        "wantedvikas/diya-ui/image-picker",
+        "wantedvikas/diya-ui/color-picker",
+        "wantedvikas/diya-ui/gradient-picker",
+        "wantedvikas/diya-ui/text-editor",
+        "wantedvikas/diya-ui/signature-pad",
+        "wantedvikas/diya-ui/card",
+        "wantedvikas/diya-ui/avatar",
+        "wantedvikas/diya-ui/badge",
+        "wantedvikas/diya-ui/badge-group",
+        "wantedvikas/diya-ui/featured-icon",
+        "wantedvikas/diya-ui/kbd",
+        "wantedvikas/diya-ui/separator",
+        "wantedvikas/diya-ui/accordion",
+        "wantedvikas/diya-ui/table",
+        "wantedvikas/diya-ui/tree-view",
+        "wantedvikas/diya-ui/sortable-list",
+        "wantedvikas/diya-ui/stat",
+        "wantedvikas/diya-ui/number-ticker",
+        "wantedvikas/diya-ui/countdown",
+        "wantedvikas/diya-ui/activity-feed",
+        "wantedvikas/diya-ui/message",
+        "wantedvikas/diya-ui/credit-card",
+        "wantedvikas/diya-ui/pricing-card",
+        "wantedvikas/diya-ui/qr-code",
+        "wantedvikas/diya-ui/code-block",
+        "wantedvikas/diya-ui/carousel",
+        "wantedvikas/diya-ui/marquee",
+        "wantedvikas/diya-ui/compare-slider",
+        "wantedvikas/diya-ui/video-player",
+        "wantedvikas/diya-ui/audio-player",
+        "wantedvikas/diya-ui/skeleton",
+        "wantedvikas/diya-ui/line-chart",
+        "wantedvikas/diya-ui/bar-chart",
+        "wantedvikas/diya-ui/pie-chart",
+        "wantedvikas/diya-ui/radar-chart",
+        "wantedvikas/diya-ui/activity-gauge",
+        "wantedvikas/diya-ui/gauge",
+        "wantedvikas/diya-ui/heatmap",
+        "wantedvikas/diya-ui/alert",
+        "wantedvikas/diya-ui/toast",
+        "wantedvikas/diya-ui/progress",
+        "wantedvikas/diya-ui/progress-circle",
+        "wantedvikas/diya-ui/spinner",
+        "wantedvikas/diya-ui/empty-state",
+        "wantedvikas/diya-ui/inline-cta",
+        "wantedvikas/diya-ui/dialog",
+        "wantedvikas/diya-ui/alert-dialog",
+        "wantedvikas/diya-ui/drawer",
+        "wantedvikas/diya-ui/popover",
+        "wantedvikas/diya-ui/tooltip",
+        "wantedvikas/diya-ui/hover-card",
+        "wantedvikas/diya-ui/dropdown-menu",
+        "wantedvikas/diya-ui/context-menu",
+        "wantedvikas/diya-ui/menubar",
+        "wantedvikas/diya-ui/command",
+        "wantedvikas/diya-ui/tabs",
+        "wantedvikas/diya-ui/breadcrumb",
+        "wantedvikas/diya-ui/pagination",
+        "wantedvikas/diya-ui/stepper",
+        "wantedvikas/diya-ui/navbar",
+        "wantedvikas/diya-ui/sidebar",
+        "wantedvikas/diya-ui/resizable",
+        "wantedvikas/diya-ui/page-header",
+        "wantedvikas/diya-ui/section-header",
+        "wantedvikas/diya-ui/section-footer",
+        "wantedvikas/diya-ui/filter-bar"
+      ]
+    }
+  ]
+}

@@ -8,7 +8,6 @@ AGENTS.md
 
 # written by npm run registry
 app/theme.css
-registry.json
 public/r
 site/generated.ts
 .vercel
