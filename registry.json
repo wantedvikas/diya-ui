@@ -410,6 +410,162 @@
       ]
     },
     {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split button",
+      "description": "A main action with its alternatives behind an arrow.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/button-group",
+        "wantedvikas/diya-ui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/ui/split-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "async-button",
+      "type": "registry:ui",
+      "title": "Async button",
+      "description": "Waits for your promise, then shows if it worked.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/ui/async-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vote",
+      "type": "registry:ui",
+      "title": "Vote",
+      "description": "Move something up or down, with its score in between.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/vote.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reaction-bar",
+      "type": "registry:ui",
+      "title": "Reaction bar",
+      "description": "Emoji reactions with counts, and a button to add another.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/ui/reaction-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "share-button",
+      "type": "registry:ui",
+      "title": "Share button",
+      "description": "Copy a link or send it to an app.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/copy-button",
+        "wantedvikas/diya-ui/input",
+        "wantedvikas/diya-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/ui/share-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme-switch",
+      "type": "registry:ui",
+      "title": "Theme switch",
+      "description": "Light, dark or the same as the device.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/ui/theme-switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "back-to-top",
+      "type": "registry:ui",
+      "title": "Back to top",
+      "description": "Shows up after some scrolling, with a ring for how far down you are.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/back-to-top.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bulk-actions",
+      "type": "registry:ui",
+      "title": "Bulk actions",
+      "description": "A bar that appears once rows are selected.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bulk-actions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -958,6 +1114,647 @@
       ]
     },
     {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text box that suggests, but lets you type anything.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/input",
+        "wantedvikas/diya-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "currency-input",
+      "type": "registry:ui",
+      "title": "Currency input",
+      "description": "An amount that groups its digits while you type.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/input-group"
+      ],
+      "files": [
+        {
+          "path": "components/ui/currency-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "masked-input",
+      "type": "registry:ui",
+      "title": "Masked input",
+      "description": "Keeps text in a fixed shape, such as a PAN or a vehicle number.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/input"
+      ],
+      "files": [
+        {
+          "path": "components/ui/masked-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card-input",
+      "type": "registry:ui",
+      "title": "Card input",
+      "description": "Card number, expiry and CVC in one box. Finds the card brand and typing mistakes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/input-group",
+        "wantedvikas/diya-ui/masked-input"
+      ],
+      "files": [
+        {
+          "path": "components/ui/card-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "unit-input",
+      "type": "registry:ui",
+      "title": "Unit input",
+      "description": "A measurement you can read and type in more than one unit.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/input",
+        "wantedvikas/diya-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/ui/unit-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "duration-input",
+      "type": "registry:ui",
+      "title": "Duration input",
+      "description": "Hours, minutes and seconds, each typed or stepped on its own.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/segment-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/duration-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-field",
+      "type": "registry:ui",
+      "title": "Date field",
+      "description": "Type a date, part by part. Good for a date of birth.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/segment-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "month-picker",
+      "type": "registry:ui",
+      "title": "Month picker",
+      "description": "Pick a month of a year.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/month-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slot-picker",
+      "type": "registry:ui",
+      "title": "Slot picker",
+      "description": "Pick a day, then a free time on that day.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slot-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "opening-hours",
+      "type": "registry:ui",
+      "title": "Opening hours",
+      "description": "Open and closing time for each day of the week.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/input",
+        "wantedvikas/diya-ui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/ui/opening-hours.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "recurrence-picker",
+      "type": "registry:ui",
+      "title": "Recurrence picker",
+      "description": "How often something repeats, with a sentence that says it back.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/number-input",
+        "wantedvikas/diya-ui/select",
+        "wantedvikas/diya-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/ui/recurrence-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timezone-select",
+      "type": "registry:ui",
+      "title": "Timezone select",
+      "description": "Every time zone with its offset, and search.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/combobox"
+      ],
+      "files": [
+        {
+          "path": "components/ui/timezone-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Text you click to change in place.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/inline-edit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mention-input",
+      "type": "registry:ui",
+      "title": "Mention input",
+      "description": "A message box that finds people when you type @.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/avatar",
+        "wantedvikas/diya-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "components/ui/mention-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt input",
+      "description": "The message box of an AI chat, with files and a stop button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "Emoji picker",
+      "description": "Search and pick an emoji, also with the arrow keys.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/input-group"
+      ],
+      "files": [
+        {
+          "path": "components/ui/emoji-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "transfer-list",
+      "type": "registry:ui",
+      "title": "Transfer list",
+      "description": "Move items between two lists.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/checkbox"
+      ],
+      "files": [
+        {
+          "path": "components/ui/transfer-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-tree",
+      "type": "registry:ui",
+      "title": "Checkbox tree",
+      "description": "Nested choices. A parent shows when only some of its children are on.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/checkbox"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox-tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "price-range",
+      "type": "registry:ui",
+      "title": "Price range",
+      "description": "A range slider under a chart of how many things cost what.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/slider"
+      ],
+      "files": [
+        {
+          "path": "components/ui/price-range.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "seat-picker",
+      "type": "registry:ui",
+      "title": "Seat picker",
+      "description": "A seat map for a hall, a bus or a plane.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/seat-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "option-picker",
+      "type": "registry:ui",
+      "title": "Option picker",
+      "description": "Colour, size and other choices of a product, with sold out ones crossed.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/option-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "score-scale",
+      "type": "registry:ui",
+      "title": "Score scale",
+      "description": "A score from 0 to 10, as in would you recommend us.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/score-scale.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "matrix-question",
+      "type": "registry:ui",
+      "title": "Matrix question",
+      "description": "Several statements, one scale.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/matrix-question.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "key-value-editor",
+      "type": "registry:ui",
+      "title": "Key value editor",
+      "description": "Pairs of names and values, such as environment variables.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/input"
+      ],
+      "files": [
+        {
+          "path": "components/ui/key-value-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rule-builder",
+      "type": "registry:ui",
+      "title": "Rule builder",
+      "description": "Conditions such as amount is above 500, joined by all or any.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/input",
+        "wantedvikas/diya-ui/select",
+        "wantedvikas/diya-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/ui/rule-builder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image cropper",
+      "description": "Drag and zoom a picture inside a fixed frame.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/slider"
+      ],
+      "files": [
+        {
+          "path": "components/ui/image-cropper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "coupon-input",
+      "type": "registry:ui",
+      "title": "Coupon input",
+      "description": "A code to apply, with the saving or the reason it failed.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/input-group",
+        "wantedvikas/diya-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/ui/coupon-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pattern-lock",
+      "type": "registry:ui",
+      "title": "Pattern lock",
+      "description": "Nine dots to join, like the lock of a phone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pattern-lock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ruler-slider",
+      "type": "registry:ui",
+      "title": "Ruler slider",
+      "description": "Slide a ruler under a mark, for height, weight or an amount.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ruler-slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "equalizer",
+      "type": "registry:ui",
+      "title": "Equalizer",
+      "description": "A slider for each band, with presets.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/slider",
+        "wantedvikas/diya-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/ui/equalizer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "curve-editor",
+      "type": "registry:ui",
+      "title": "Curve editor",
+      "description": "Shape the easing of an animation and watch it run.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/curve-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-generator",
+      "type": "registry:ui",
+      "title": "Password generator",
+      "description": "Makes a strong password on the device.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/copy-button",
+        "wantedvikas/diya-ui/slider",
+        "wantedvikas/diya-ui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/ui/password-generator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shortcut-recorder",
+      "type": "registry:ui",
+      "title": "Shortcut recorder",
+      "description": "Press the keys you want for a shortcut.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/kbd"
+      ],
+      "files": [
+        {
+          "path": "components/ui/shortcut-recorder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-recorder",
+      "type": "registry:ui",
+      "title": "Voice recorder",
+      "description": "Record a voice note, see the level and listen before you send it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/voice-recorder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wizard",
+      "type": "registry:ui",
+      "title": "Wizard",
+      "description": "A long form in steps, with back and next.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/stepper"
+      ],
+      "files": [
+        {
+          "path": "components/ui/wizard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -1408,6 +2205,184 @@
       "files": [
         {
           "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:ui",
+      "title": "Comment thread",
+      "description": "Comments with answers below them, and a box to answer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/avatar",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "components/ui/comment-thread.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file with its size, how much is uploaded, or why it failed.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "Commands that type themselves, with their output.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/terminal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lightbox",
+      "type": "registry:ui",
+      "title": "Lightbox",
+      "description": "Small pictures that open large, with next and back.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/dialog"
+      ],
+      "files": [
+        {
+          "path": "components/ui/lightbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "read-more",
+      "type": "registry:ui",
+      "title": "Read more",
+      "description": "Cuts long text after a few lines. The button only shows if something is hidden.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/read-more.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "uptime",
+      "type": "registry:ui",
+      "title": "Uptime",
+      "description": "One bar per day for a status page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/uptime.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "clock",
+      "type": "registry:ui",
+      "title": "Clock",
+      "description": "A clock face for any time zone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/clock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "barcode",
+      "type": "registry:ui",
+      "title": "Barcode",
+      "description": "Turns letters and digits into a Code 128 barcode that scans.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/barcode.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "story-viewer",
+      "type": "registry:ui",
+      "title": "Story viewer",
+      "description": "Pictures that move on by themselves. Tap to skip, hold to pause.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/story-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-flap",
+      "type": "registry:ui",
+      "title": "Split flap",
+      "description": "Text on a departure board. Every letter flips until it is right.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/split-flap.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2053,10 +3028,26 @@
       ]
     },
     {
+      "name": "segment-parts",
+      "type": "registry:ui",
+      "title": "Segment parts",
+      "description": "The number boxes shared by the date field and the duration input.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/segment-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "all",
       "type": "registry:block",
       "title": "Every Diya UI component",
-      "description": "All 100 components in one go.",
+      "description": "All 153 components in one go.",
       "dependencies": [
         "class-variance-authority",
         "radix-ui",
@@ -2105,6 +3096,38 @@
         },
         {
           "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/split-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/async-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/vote.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/reaction-bar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/share-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/theme-switch.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/back-to-top.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/bulk-actions.tsx",
           "type": "registry:ui"
         },
         {
@@ -2228,6 +3251,146 @@
           "type": "registry:ui"
         },
         {
+          "path": "components/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/currency-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/masked-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/card-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/unit-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/duration-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/date-field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/month-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/slot-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/opening-hours.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/recurrence-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/timezone-select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/inline-edit.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/mention-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/prompt-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/emoji-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/transfer-list.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/checkbox-tree.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/price-range.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/seat-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/option-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/score-scale.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/matrix-question.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/key-value-editor.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/rule-builder.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/image-cropper.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/coupon-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/pattern-lock.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/ruler-slider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/equalizer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/curve-editor.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/password-generator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/shortcut-recorder.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/voice-recorder.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/wizard.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "components/ui/card.tsx",
           "type": "registry:ui"
         },
@@ -2329,6 +3492,46 @@
         },
         {
           "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/comment-thread.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/attachment.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/terminal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/lightbox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/read-more.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/uptime.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/clock.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/barcode.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/story-viewer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/split-flap.tsx",
           "type": "registry:ui"
         },
         {
@@ -2473,6 +3676,10 @@
         },
         {
           "path": "components/ui/chart-parts.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/segment-parts.tsx",
           "type": "registry:ui"
         }
       ]

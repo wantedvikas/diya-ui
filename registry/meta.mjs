@@ -3,7 +3,10 @@
 const g = (group, list) => list.map(([slug, title, description, props = []]) => ({ slug, title, description, group, props }))
 
 // Shared by several components. Installed with them, no page of their own.
-export const parts = [{ slug: "chart-parts", title: "Chart parts", description: "Axis, tooltip, legend and table shared by the charts." }]
+export const parts = [
+  { slug: "chart-parts", title: "Chart parts", description: "Axis, tooltip, legend and table shared by the charts." },
+  { slug: "segment-parts", title: "Segment parts", description: "The number boxes shared by the date field and the duration input." },
+]
 
 export const components = [
   ...g("Actions", [
@@ -40,6 +43,44 @@ export const components = [
     ]],
     ["toggle", "Toggle", "A key that stays down while it is on."],
     ["toggle-group", "Toggle group", "Pick one view or several from a row, like a segmented control."],
+    ["split-button", "Split button", "A main action with its alternatives behind an arrow.", [
+      ["actions", "{ label, icon?, onSelect, disabled? }[]", "required", "What the arrow offers."],
+      ["variant, size", "same as Button", "same as Button", "Look of both halves."],
+      ["menuLabel", "string", '"More options"', "Name of the arrow for screen readers."],
+    ]],
+    ["async-button", "Async button", "Waits for your promise, then shows if it worked.", [
+      ["onClick", "() => Promise<unknown>", "required", "The button is busy until it settles."],
+      ["pending, done, failed", "ReactNode", '"Saving", "Saved", "Try again"', "Text for each state."],
+    ]],
+    ["vote", "Vote", "Move something up or down, with its score in between.", [
+      ["score", "number", "required", "The score without this person's vote."],
+      ["value / defaultValue", "-1 | 0 | 1", "0", "This person's vote."],
+      ["onValueChange", "(value: -1 | 0 | 1) => void", "none", "Pressing the same arrow again gives 0."],
+      ["orientation", '"horizontal" | "vertical"', '"vertical"', "Direction."],
+    ]],
+    ["reaction-bar", "Reaction bar", "Emoji reactions with counts, and a button to add another.", [
+      ["reactions", "{ emoji, label, count, mine? }[]", "required", "The reactions so far."],
+      ["onToggle", "(emoji: string) => void", "none", "Runs when one is added or taken back."],
+      ["choices", "{ emoji, label }[]", "six common ones", "What the add button offers."],
+    ]],
+    ["share-button", "Share button", "Copy a link or send it to an app.", [
+      ["url", "string", "required", "The link to share."],
+      ["text", "string", '""', "Goes before the link."],
+    ]],
+    ["theme-switch", "Theme switch", "Light, dark or the same as the device.", [
+      ["value", '"light" | "dark" | "system"', "none", "Pass it to keep the choice yourself."],
+      ["onValueChange", "(value) => void", "none", "Runs when the choice changes."],
+      ["storageKey", "string", '"theme"', "Where the choice is kept when you do not pass value."],
+    ]],
+    ["back-to-top", "Back to top", "Shows up after some scrolling, with a ring for how far down you are.", [
+      ["container", "RefObject<HTMLElement>", "the page", "The element that scrolls."],
+      ["after", "number", "200", "Scroll this many px before it shows."],
+    ]],
+    ["bulk-actions", "Bulk actions", "A bar that appears once rows are selected.", [
+      ["count", "number", "required", "How many are selected. The bar hides at 0."],
+      ["onClear", "() => void", "required", "Runs on the cross and on Escape."],
+      ["children", "ReactNode", "none", "Buttons."],
+    ]],
   ]),
   ...g("Forms", [
     ["input", "Input", "A single line of text."],
@@ -157,6 +198,187 @@ export const components = [
       ["onValueChange", "(strokes: string[]) => void", "none", "SVG path data, one string per stroke."],
       ["defaultValue", "string[]", "[]", "Strokes to start with."],
     ]],
+    ["autocomplete", "Autocomplete", "A text box that suggests, but lets you type anything.", [
+      ["suggestions", "string[]", "required", "What to suggest. Only the ones that match are shown."],
+      ["value / defaultValue", "string", '""', "Controlled or starting text."],
+      ["onValueChange", "(value: string) => void", "none", "Runs on typing and on picking."],
+      ["limit", "number", "6", "Most suggestions at once."],
+    ]],
+    ["currency-input", "Currency input", "An amount that groups its digits while you type.", [
+      ["value / defaultValue", "number | null", "null", "The amount as a number."],
+      ["onValueChange", "(value: number | null) => void", "none", "null when the box is empty."],
+      ["currency", "string", '"INR"', "Three-letter code. Sets the sign and the decimals."],
+      ["locale", "string", '"en-IN"', "Grouping and separators."],
+    ]],
+    ["masked-input", "Masked input", "Keeps text in a fixed shape, such as a PAN or a vehicle number.", [
+      ["pattern", "string", "required", "9 is a digit, A a letter, * either. Anything else is written as it is."],
+      ["value / defaultValue", "string", '""', "The text in its shape."],
+      ["onValueChange", "(value: string, complete: boolean) => void", "none", "complete is true once every place is filled."],
+    ]],
+    ["card-input", "Card input", "Card number, expiry and CVC in one box. Finds the card brand and typing mistakes.", [
+      ["onValueChange", "(card: Card) => void", "none", "{ number, expires, cvc, brand, complete }. Hand it to your payment provider, do not store it."],
+    ]],
+    ["unit-input", "Unit input", "A measurement you can read and type in more than one unit.", [
+      ["units", "{ name: string; size: number }[]", "required", "size is how many of the first unit fit in one of this."],
+      ["value / defaultValue", "number | null", "null", "Always in the first unit."],
+      ["onValueChange", "(value: number | null) => void", "none", "Also in the first unit."],
+      ["decimals", "number", "1", "Rounding of what is shown."],
+    ]],
+    ["duration-input", "Duration input", "Hours, minutes and seconds, each typed or stepped on its own.", [
+      ["value / defaultValue", "number", "0", "In seconds."],
+      ["onValueChange", "(seconds: number) => void", "none", "Runs on every change."],
+      ["seconds", "boolean", "true", "Show the seconds."],
+    ]],
+    ["date-field", "Date field", "Type a date, part by part. Good for a date of birth.", [
+      ["value / defaultValue", "string", '""', "Such as 1998-11-04."],
+      ["onValueChange", "(value: string) => void", "none", "Empty until the date is complete and real."],
+      ["order", '"dmy" | "mdy" | "ymd"', '"dmy"', "Order of the parts."],
+      ["name", "string", "none", "Sends the value with a form."],
+    ]],
+    ["month-picker", "Month picker", "Pick a month of a year.", [
+      ["value / defaultValue", "string", '""', "Such as 2026-12."],
+      ["onValueChange", "(value: string) => void", "none", "Runs when a month is picked."],
+      ["min, max", "string", "none", "First and last month allowed."],
+      ["defaultYear", "number", "from the value", "Year to open on. Needed when there is no value."],
+    ]],
+    ["slot-picker", "Slot picker", "Pick a day, then a free time on that day.", [
+      ["days", "{ date: string; slots: { time: string; taken?: boolean }[] }[]", "required", "date is 2026-12-31, time is 18:30."],
+      ["value / defaultValue", "string", '""', "Such as 2026-12-31T18:30."],
+      ["onValueChange", "(value: string) => void", "none", "Runs when a time is picked."],
+    ]],
+    ["opening-hours", "Opening hours", "Open and closing time for each day of the week.", [
+      ["value / defaultValue", "Hours", "Mon to Sat, 10:00 to 20:00", "Seven of { open, from, to }, Monday first."],
+      ["onValueChange", "(value: Hours) => void", "none", "Runs on every change."],
+    ]],
+    ["recurrence-picker", "Recurrence picker", "How often something repeats, with a sentence that says it back.", [
+      ["value / defaultValue", "Recurrence", "every week", "{ every, unit, days }"],
+      ["onValueChange", "(value: Recurrence) => void", "none", "toRule(value) gives an RRULE for calendars."],
+    ]],
+    ["timezone-select", "Timezone select", "Every time zone with its offset, and search.", [
+      ["value / defaultValue", "string", '"Asia/Kolkata"', "An IANA name."],
+      ["onValueChange", "(value: string) => void", "none", "Runs when the zone changes."],
+    ]],
+    ["inline-edit", "Inline edit", "Text you click to change in place.", [
+      ["value / defaultValue", "string", '""', "Controlled or starting text."],
+      ["onValueChange", "(value: string) => void", "none", "Runs on Enter and when you click away. Escape puts the old text back."],
+      ["placeholder", "string", '"Add text"', "Shown when empty."],
+    ]],
+    ["mention-input", "Mention input", "A message box that finds people when you type @.", [
+      ["people", "{ id, name, detail?, avatar? }[]", "required", "Who can be mentioned."],
+      ["value / defaultValue", "string", '""', "The text, with mentions as @Name."],
+      ["onValueChange", "(value: string, ids: string[]) => void", "none", "ids are the people named in the text."],
+    ]],
+    ["prompt-input", "Prompt input", "The message box of an AI chat, with files and a stop button.", [
+      ["onSubmit", "(text: string, files: File[]) => void", "required", "Runs on Enter. Shift and Enter makes a new line."],
+      ["busy", "boolean", "false", "Turns the send button into stop."],
+      ["onStop", "() => void", "none", "Runs when stop is pressed."],
+      ["accept", "string", "none", "File types, for example image/*."],
+      ["children", "ReactNode", "none", "More controls beside the file button."],
+    ]],
+    ["emoji-picker", "Emoji picker", "Search and pick an emoji, also with the arrow keys.", [
+      ["onPick", "(emoji: string) => void", "required", "Runs when one is picked."],
+      ["groups", "{ name: string; emojis: [string, string][] }[]", "five groups", "Your own set, as emoji and search words."],
+    ]],
+    ["transfer-list", "Transfer list", "Move items between two lists.", [
+      ["items", "{ id: string; label: string }[]", "required", "Everything, in the order to show."],
+      ["value / defaultValue", "string[]", "[]", "Ids in the second list."],
+      ["onValueChange", "(value: string[]) => void", "none", "Runs on every move."],
+      ["titles", "[string, string]", '["Available", "Chosen"]', "Names of the lists."],
+    ]],
+    ["checkbox-tree", "Checkbox tree", "Nested choices. A parent shows when only some of its children are on.", [
+      ["items", "{ id, label, children? }[]", "required", "The tree."],
+      ["value / defaultValue", "string[]", "[]", "Ids of the lowest items that are on."],
+      ["onValueChange", "(value: string[]) => void", "none", "Runs on every change."],
+    ]],
+    ["price-range", "Price range", "A range slider under a chart of how many things cost what.", [
+      ["counts", "number[]", "required", "How many items fall in each equal step from min to max."],
+      ["min, max", "number", "required", "Ends of the range."],
+      ["value / defaultValue", "[number, number]", "min and max", "The chosen range."],
+      ["onValueChange", "(value: [number, number]) => void", "none", "Runs while you drag."],
+      ["format", "(value: number) => string", "1,234", "How prices are written."],
+    ]],
+    ["seat-picker", "Seat picker", "A seat map for a hall, a bus or a plane.", [
+      ["rows", "{ name: string; seats: string }[]", "required", "One sign per seat: o is free, x is taken, a space is a gap."],
+      ["value / defaultValue", "string[]", "[]", "Chosen seats, such as C7."],
+      ["onValueChange", "(value: string[]) => void", "none", "Runs on every change."],
+      ["max", "number", "10", "Most seats at once."],
+      ["front", "ReactNode", '"Screen"', "What the rows look at."],
+    ]],
+    ["option-picker", "Option picker", "Colour, size and other choices of a product, with sold out ones crossed.", [
+      ["options", "{ name, values: { label, color? }[] }[]", "required", "Give a value a color to show a swatch."],
+      ["inStock", "Record<string, string>[]", "required", "One object per variant you can buy."],
+      ["value / defaultValue", "Record<string, string>", "first in stock", "The choice, such as { Colour: \"Brass\" }."],
+      ["onValueChange", "(value) => void", "none", "Runs on every change."],
+    ]],
+    ["score-scale", "Score scale", "A score from 0 to 10, as in would you recommend us.", [
+      ["value / defaultValue", "number", "none", "Controlled or starting score."],
+      ["onValueChange", "(value: number) => void", "none", "Runs when a score is picked."],
+      ["min, max", "number", "0, 10", "Ends of the scale."],
+      ["low, high", "string", '"Not likely", "Very likely"', "Words under the ends."],
+    ]],
+    ["matrix-question", "Matrix question", "Several statements, one scale.", [
+      ["rows, columns", "string[]", "required", "The statements, and the answers on top."],
+      ["value / defaultValue", "Record<string, string>", "{}", "The answer for each statement."],
+      ["onValueChange", "(value) => void", "none", "Runs on every answer."],
+    ]],
+    ["key-value-editor", "Key value editor", "Pairs of names and values, such as environment variables.", [
+      ["value / defaultValue", "{ key: string; value: string }[]", "[]", "The pairs."],
+      ["onValueChange", "(value) => void", "none", "Runs on every change."],
+      ["secret", "boolean", "false", "Hides the values behind dots, with an eye to show them."],
+    ]],
+    ["rule-builder", "Rule builder", "Conditions such as amount is above 500, joined by all or any.", [
+      ["fields", "{ name, type, options? }[]", "required", 'type is "text", "number" or "choice". options are for choice.'],
+      ["value / defaultValue", "RuleSet", "no rules", "{ match: \"all\" | \"any\", rules: { field, is, value }[] }"],
+      ["onValueChange", "(value: RuleSet) => void", "none", "Use passes(value, item, fields) to test an object."],
+    ]],
+    ["image-cropper", "Image cropper", "Drag and zoom a picture inside a fixed frame.", [
+      ["src, alt", "string", "required", "The picture."],
+      ["aspect", "number", "1", "Width divided by height of the frame."],
+      ["round", "boolean", "false", "A round frame, for profile pictures."],
+      ["onCropChange", "(area: Area) => void", "none", "Give it to cropImage(src, area, width) to get a file."],
+    ]],
+    ["coupon-input", "Coupon input", "A code to apply, with the saving or the reason it failed.", [
+      ["onApply", "(code: string) => Promise<ReactNode>", "required", "Return the text for a good code. Throw an Error for a bad one."],
+      ["onRemove", "() => void", "none", "Runs when the code is taken off."],
+    ]],
+    ["pattern-lock", "Pattern lock", "Nine dots to join, like the lock of a phone.", [
+      ["onComplete", "(pattern: number[]) => void", "required", "Dots 1 to 9 in order, once the finger lifts."],
+      ["state", '"idle" | "right" | "wrong"', '"idle"', "Colour of the line after a try."],
+      ["minLength", "number", "4", "Shorter patterns are dropped."],
+    ]],
+    ["ruler-slider", "Ruler slider", "Slide a ruler under a mark, for height, weight or an amount.", [
+      ["value / defaultValue", "number", "min", "Controlled or starting value."],
+      ["onValueChange", "(value: number) => void", "none", "Runs while the ruler moves."],
+      ["min, max, step", "number", "0, 100, 1", "Range and step."],
+      ["unit", "string", "none", "Shown after the number."],
+    ]],
+    ["equalizer", "Equalizer", "A slider for each band, with presets.", [
+      ["bands", "string[]", "six bands", "Names under the sliders."],
+      ["presets", "Record<string, number[]>", "Flat, Bass, Voice", "One number per band."],
+      ["value / defaultValue", "number[]", "all 0", "From -12 to 12."],
+      ["onValueChange", "(value: number[]) => void", "none", "Runs on every change."],
+    ]],
+    ["curve-editor", "Curve editor", "Shape the easing of an animation and watch it run.", [
+      ["value / defaultValue", "[x1, y1, x2, y2]", "0.3, 1.1, 0.4, 1", "As in cubic-bezier()."],
+      ["onValueChange", "(value: Curve) => void", "none", "Runs while you drag."],
+    ]],
+    ["password-generator", "Password generator", "Makes a strong password on the device.", [
+      ["defaultLength", "number", "16", "Length to start with."],
+      ["onValueChange", "(password: string) => void", "none", "Runs for every new password."],
+    ]],
+    ["shortcut-recorder", "Shortcut recorder", "Press the keys you want for a shortcut.", [
+      ["value / defaultValue", "string", '""', "Such as Meta+Shift+K."],
+      ["onValueChange", "(value: string) => void", "none", "Empty when it is cleared."],
+    ]],
+    ["voice-recorder", "Voice recorder", "Record a voice note, see the level and listen before you send it.", [
+      ["onRecord", "(audio: Blob) => void", "none", "Runs when recording stops."],
+      ["maxSeconds", "number", "120", "Stops by itself after this long."],
+    ]],
+    ["wizard", "Wizard", "A long form in steps, with back and next.", [
+      ["steps", "{ title, content, ready? }[]", "required", "ready: false keeps the next button off."],
+      ["onFinish", "() => void", "required", "Runs on the last step."],
+      ["finish", "ReactNode", '"Finish"', "Text of the last button."],
+    ]],
   ]),
   ...g("Display", [
     ["card", "Card", "A plate for related content.", [
@@ -253,6 +475,54 @@ export const components = [
       ["peaks", "number[]", "none", "Loudness from 0 to 1 along the track. Leave out for a plain bar."],
     ]],
     ["skeleton", "Skeleton", "Holds the place of content that is loading."],
+    ["comment-thread", "Comment thread", "Comments with answers below them, and a box to answer.", [
+      ["comments", "{ id, author, time, text, avatar?, replies? }[]", "required", "The comments, oldest first."],
+      ["onReply", "(id: string, text: string) => void", "none", "Adds a reply button to each comment."],
+    ]],
+    ["attachment", "Attachment", "A file with its size, how much is uploaded, or why it failed.", [
+      ["name", "string", "required", "File name. Its ending picks the icon."],
+      ["size", "number", "none", "In bytes."],
+      ["progress", "number", "none", "0 to 100 while it uploads."],
+      ["error", "string", "none", "What went wrong."],
+      ["onRetry, onRemove", "() => void", "none", "Add the two buttons."],
+      ["href", "string", "none", "Makes the name a download link."],
+    ]],
+    ["terminal", "Terminal", "Commands that type themselves, with their output.", [
+      ["lines", "{ type: \"in\" | \"out\"; text: string }[]", "required", "Commands and what they print."],
+      ["title", "string", '"Terminal"', "Text on top."],
+      ["speed", "number", "38", "Milliseconds per letter."],
+    ]],
+    ["lightbox", "Lightbox", "Small pictures that open large, with next and back.", [
+      ["images", "{ src, alt, thumb? }[]", "required", "alt is also the caption."],
+    ]],
+    ["read-more", "Read more", "Cuts long text after a few lines. The button only shows if something is hidden.", [
+      ["lines", "number", "3", "Lines to show."],
+      ["more, less", "string", '"Read more", "Show less"', "Text of the button."],
+    ]],
+    ["uptime", "Uptime", "One bar per day for a status page.", [
+      ["label", "string", "required", "Name of the service."],
+      ["days", "{ date, state, note? }[]", "required", 'state is "up", "slow" or "down". Oldest first.'],
+    ]],
+    ["clock", "Clock", "A clock face for any time zone.", [
+      ["timeZone", "string", "of the device", "Such as Asia/Kolkata."],
+      ["label", "ReactNode", "none", "Text under the clock, for example a city."],
+      ["size", "number", "168", "Width in px."],
+      ["seconds", "boolean", "true", "Show the second hand."],
+    ]],
+    ["barcode", "Barcode", "Turns letters and digits into a Code 128 barcode that scans.", [
+      ["value", "string", "required", "Plain letters, digits and signs."],
+      ["height", "number", "72", "Height of the bars in px."],
+      ["showValue", "boolean", "true", "Write the value under the bars."],
+    ]],
+    ["story-viewer", "Story viewer", "Pictures that move on by themselves. Tap to skip, hold to pause.", [
+      ["stories", "{ src, alt, title? }[]", "required", "The pictures in order."],
+      ["duration", "number", "5", "Seconds per picture."],
+      ["onEnd", "() => void", "none", "Runs after the last one."],
+    ]],
+    ["split-flap", "Split flap", "Text on a departure board. Every letter flips until it is right.", [
+      ["value", "string", "required", "The text. Change it and the board turns."],
+      ["length", "number", "length of the text", "How many flaps there are."],
+    ]],
   ]),
   ...g("Charts", [
     ["line-chart", "Line chart", "Change over time, for one or more series.", [
