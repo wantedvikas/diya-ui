@@ -31,7 +31,7 @@ function Flap({ to, delay }: { to: string; delay: number }) {
   const turning = now.sign !== now.old
   const time = { animationDuration: `${SPEED / 2}ms` }
   return (
-    <span className="relative block h-[1.5em] w-[1em] rounded-[0.16em] bg-card raised-2 perspective-[200px]">
+    <span className="relative block h-[1.5em] w-[1em] rounded-[0.16em] bg-card raised-2 perspective-[8em]">
       <Half sign={now.sign} top />
       <Half sign={turning ? now.old : now.sign} top={false} />
       {turning && (
