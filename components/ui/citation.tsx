@@ -27,9 +27,7 @@ export function Citation({
   const link = safe(url)
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <button
-          type="button"
+      <PopoverTrigger
           data-slot="citation"
           aria-label={`Source ${index}: ${title}`}
           className={cn(
@@ -39,7 +37,6 @@ export function Citation({
           {...props}
         >
           {index}
-        </button>
       </PopoverTrigger>
       <PopoverContent side="top" className="grid gap-2.5">
         {quote && <blockquote className="border-l-2 border-lit pl-3 text-muted-foreground">{quote}</blockquote>}

@@ -493,6 +493,7 @@
       "title": "Share button",
       "description": "Copy a link or send it to an app.",
       "dependencies": [
+        "class-variance-authority",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -3185,6 +3186,7 @@
       "title": "Feedback widget",
       "description": "A button that asks how it went, with a face and a few words.",
       "dependencies": [
+        "class-variance-authority",
         "lucide-react"
       ],
       "registryDependencies": [

@@ -35,16 +35,13 @@ export function AccountSwitcher({
   )
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
+      <DropdownMenuTrigger
           data-slot="account-switcher"
           className={cn("flex w-full cursor-pointer items-center gap-3 rounded-xl bg-card py-2 pr-3.5 pl-2.5 text-sm transition-[box-shadow,translate] duration-100 raised-2 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring active:translate-y-px active:pressed-2 data-[state=open]:pressed-1", className)}
           {...props}
         >
           {face(current)}
           <ChevronsUpDown aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-        </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width) min-w-60">
         {accounts.map((account) => (

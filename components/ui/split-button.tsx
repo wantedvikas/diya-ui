@@ -4,7 +4,7 @@ import * as React from "react"
 import { ChevronDown } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
@@ -33,11 +33,9 @@ export function SplitButton({
     >
       <Button size={size} disabled={disabled} {...props} />
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button size={size} disabled={disabled} aria-label={menuLabel} className="px-2.5">
+        <DropdownMenuTrigger disabled={disabled} aria-label={menuLabel} className={cn(buttonVariants({ size }), "px-2.5")}>
             <ChevronDown />
-          </Button>
-        </DropdownMenuTrigger>
+      </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           {actions.map(({ label, icon, ...action }) => (
             <DropdownMenuItem key={label} {...action}>

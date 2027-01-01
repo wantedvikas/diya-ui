@@ -22,6 +22,9 @@ for (const s of slugs) {
   if (!demoFiles.includes(s)) fail(`${s} has no demo`)
 }
 
+// In projects that use Base UI the shadcn CLI rewrites <PopoverTrigger asChild> into a prop that Radix does not have.
+for (const f of uiFiles) if (/<\w+ asChild/.test(read(`components/ui/${f}.tsx`))) fail(`${f}.tsx uses asChild. Style the trigger itself with buttonVariants`)
+
 function deps(source) {
   const from = [...source.matchAll(/from "([^"]+)"/g)].map((m) => m[1])
   const npm = from.filter((f) => !f.startsWith("@/") && !["react", "react-dom"].includes(f)).map((f) => f.split("/").slice(0, f.startsWith("@") ? 2 : 1).join("/"))
@@ -56,7 +59,7 @@ const registry = [
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: "all", type: "registry:block", title: "Every Diya UI component",
     description: `All ${items.length} components in one go.`,
-    // Lists the files itself: 100 dependencies would be 100 separate lookups on GitHub.
+    // Lists the files itself: 200 dependencies would be 200 separate lookups on GitHub.
     dependencies: [...new Set(ui.flatMap((i) => i.npm))],
     registryDependencies: [`${REPO}/theme`],
     files: ui.flatMap(files),

@@ -4,7 +4,7 @@ import * as React from "react"
 import { Bell } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
@@ -16,21 +16,19 @@ export function NotificationCenter({
   onOpenItem,
   className,
   ...props
-}: React.ComponentProps<typeof Button> & { items: Notification[]; onItemsChange: (items: Notification[]) => void; onOpenItem?: (id: string) => void }) {
+}: React.ComponentProps<typeof PopoverTrigger> & { items: Notification[]; onItemsChange: (items: Notification[]) => void; onOpenItem?: (id: string) => void }) {
   const [tab, setTab] = React.useState("all")
   const fresh = items.filter((n) => !n.read)
   const list = tab === "all" ? items : fresh
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button size="icon" data-slot="notification-center" aria-label={fresh.length ? `Notifications, ${fresh.length} new` : "Notifications"} className={cn("relative", className)} {...props}>
+      <PopoverTrigger data-slot="notification-center" aria-label={fresh.length ? `Notifications, ${fresh.length} new` : "Notifications"} className={cn(buttonVariants({ size: "icon" }), "relative", className)} {...props}>
           <Bell />
           {fresh.length > 0 && (
             <span key={fresh.length} aria-hidden className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 animate-pop-in place-items-center rounded-full bg-lit px-1 text-[11px] leading-none font-semibold text-lit-foreground tabular-nums raised-1 [--hi:rgba(255,255,255,0.35)]">
               {Math.min(fresh.length, 99)}
             </span>
           )}
-        </Button>
       </PopoverTrigger>
       <PopoverContent align="end" aria-label="Notifications" className="w-88 max-w-[calc(100vw-1.5rem)] p-0">
         <div className="flex items-center justify-between gap-3 p-3.5 pb-3">

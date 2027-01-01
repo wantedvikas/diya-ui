@@ -47,6 +47,7 @@ export function InlineEdit({
         onKeyDown={(e) => {
           if (e.nativeEvent.isComposing || (e.key !== "Enter" && e.key !== "Escape")) return
           e.stopPropagation()
+          e.preventDefault() // or Enter would also press the button that takes the place of this field
           back.current = true
           close(e.key === "Enter")
         }}

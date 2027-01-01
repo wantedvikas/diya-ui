@@ -1,10 +1,11 @@
 "use client"
 
 import * as React from "react"
+import { type VariantProps } from "class-variance-authority"
 import { Ellipsis, Mail, MessageCircle, Send, Share2 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { CopyButton } from "@/components/ui/copy-button"
 import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -16,8 +17,11 @@ export function ShareButton({
   url,
   text = "",
   children = "Share",
+  variant,
+  size,
+  className,
   ...props
-}: React.ComponentProps<typeof Button> & { url: string; text?: string }) {
+}: React.ComponentProps<typeof PopoverTrigger> & VariantProps<typeof buttonVariants> & { url: string; text?: string }) {
   const both = encodeURIComponent(text ? `${text} ${url}` : url)
   const apps = [
     { name: "WhatsApp", icon: <MessageCircle />, href: `https://wa.me/?text=${both}` },
@@ -26,10 +30,8 @@ export function ShareButton({
   ]
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button data-slot="share-button" {...props}>
-          <Share2 /> {children}
-        </Button>
+      <PopoverTrigger data-slot="share-button" className={cn(buttonVariants({ variant, size }), className)} {...props}>
+        <Share2 /> {children}
       </PopoverTrigger>
       <PopoverContent aria-label="Share" className="grid gap-3">
         <div className="flex gap-2">

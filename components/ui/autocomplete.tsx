@@ -38,7 +38,7 @@ export function Autocomplete({
 
   return (
     <Popover open={show} onOpenChange={setOpen}>
-      <PopoverAnchor asChild>
+      <PopoverAnchor>
         <Input
           role="combobox"
           aria-expanded={show}

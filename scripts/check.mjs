@@ -1,5 +1,6 @@
 // Opens every page in headless Chrome in both modes and at phone width. Fails on console errors,
 // broken images and sideways scrolling. Pictures go to the folder in SHOTS, if set.
+// Analytics only exist on Vercel, so that one missing file does not count.
 // Usage: node scripts/check.mjs [base url]
 import { spawn } from "node:child_process"
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
@@ -37,7 +38,7 @@ async function worker() {
     if (m.method === "Page.loadEventFired") loaded?.()
     if (m.method === "Runtime.exceptionThrown") problems.push(`${job.path} ${job.mode} ${job.width}: ${m.params.exceptionDetails.exception?.description?.split("\n")[0]}`)
     if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") problems.push(`${job.path} ${job.mode} ${job.width}: ${m.params.args.map((a) => a.value ?? a.description).join(" ").slice(0, 400)}`)
-    if (m.method === "Network.responseReceived" && m.params.response.status >= 400) problems.push(`${job.path}: ${m.params.response.status} ${m.params.response.url}`)
+    if (m.method === "Network.responseReceived" && m.params.response.status >= 400 && !m.params.response.url.includes("/_vercel/")) problems.push(`${job.path}: ${m.params.response.status} ${m.params.response.url}`)
   }
   const send = (method, params = {}) => new Promise((ok) => { waiting.set(++id, ok); ws.send(JSON.stringify({ id, method, params })) })
   await Promise.all(["Page.enable", "Runtime.enable", "Network.enable"].map((m) => send(m)))
