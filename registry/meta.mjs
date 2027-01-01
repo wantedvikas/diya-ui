@@ -524,6 +524,65 @@ export const components = [
       ["length", "number", "length of the text", "How many flaps there are."],
     ]],
   ]),
+  ...g("Data", [
+    ["data-table", "Data table", "A table that sorts, selects and turns pages by itself.", [
+      ["columns", "{ key, label, align?, format?, sortable? }[]", "required", "format gets the value and the row."],
+      ["rows", "{ id: string, ... }[]", "required", "All rows. Filter them before you pass them."],
+      ["pageSize", "number", "10", "Rows per page."],
+      ["selected / onSelectedChange", "string[], (ids) => void", "none", "Pass both to add checkboxes."],
+      ["empty", "ReactNode", '"Nothing here"', "Shown when there are no rows."],
+    ]],
+    ["spreadsheet", "Spreadsheet", "Cells to type in, with formulas such as =SUM(B2:B5).", [
+      ["value / defaultValue", "string[][]", "required", "Rows of cells, as typed."],
+      ["onValueChange", "(value: string[][]) => void", "none", "Runs on every change."],
+      ["format", "(value: number) => string", "1,234.56", "How results of formulas are written."],
+    ]],
+    ["kanban", "Kanban", "Cards you drag from column to column, or move with the arrow keys.", [
+      ["columns", "{ id, title, cards }[]", "required", "Each card needs an id and a title."],
+      ["onColumnsChange", "(columns) => void", "required", "Gives the columns after a move."],
+      ["children", "(card) => ReactNode", "the title", "What a card shows."],
+    ]],
+    ["gantt", "Gantt chart", "Tasks on a calendar, with how far each one is.", [
+      ["tasks", "{ id, label, start, end, progress? }[]", "required", "Dates such as 2027-01-11. Both days count."],
+      ["today", "string", "none", "Draws a line on this day."],
+    ]],
+    ["event-calendar", "Event calendar", "A month with what happens on each day.", [
+      ["events", "{ date, title, time?, color? }[]", "required", "color is 1 to 4, from the chart colours."],
+      ["month", "string", "required", "Month to open on, such as 2027-01."],
+      ["onPick", "(date: string) => void", "none", "Runs when a day is picked."],
+    ]],
+    ["day-schedule", "Day schedule", "One day by the hour. Things at the same time sit side by side.", [
+      ["events", "{ id, title, start, end, detail? }[]", "required", "Times such as 09:30."],
+      ["from, to", "number", "8, 20", "First and last hour."],
+      ["now", "string", "none", "Draws a line at this time."],
+      ["onPick", "(id: string) => void", "none", "Makes the events buttons."],
+    ]],
+    ["org-chart", "Org chart", "Who works with whom, as a tree.", [
+      ["root", "{ id, name, role?, avatar?, team? }", "required", "The person on top, with their team."],
+    ]],
+    ["description-list", "Description list", "The facts about one thing, as names and values.", [
+      ["items", "{ label, value, copy? }[]", "required", "copy adds a button that copies this text."],
+    ]],
+    ["json-viewer", "JSON viewer", "Data you can open level by level.", [
+      ["data", "unknown", "required", "Anything JSON can hold."],
+      ["open", "number", "2", "Levels that start open."],
+    ]],
+    ["diff-viewer", "Diff viewer", "What changed between two texts, line by line.", [
+      ["before, after", "string", "required", "The two texts."],
+      ["title", "string", "none", "File name on top."],
+      ["context", "number", "3", "Unchanged lines around a change. The rest folds away."],
+    ]],
+    ["log-viewer", "Log viewer", "Log lines with search and levels. Stays at the end while new ones come in.", [
+      ["lines", "{ time, level, text }[]", "required", 'level is "info", "warning" or "error".'],
+      ["height", "number", "280", "Height in px."],
+    ]],
+    ["virtual-list", "Virtual list", "Thousands of rows, of which only the visible ones are drawn.", [
+      ["count", "number", "required", "How many rows there are."],
+      ["rowHeight", "number", "required", "Height of every row in px."],
+      ["height", "number", "320", "Height of the list in px."],
+      ["children", "(index: number) => ReactNode", "required", "Draws one row."],
+    ]],
+  ]),
   ...g("Charts", [
     ["line-chart", "Line chart", "Change over time, for one or more series.", [
       ["data", "Record<string, string | number>[]", "required", "One object per point."],
@@ -560,6 +619,99 @@ export const components = [
       ["label", "string", "required", "What is counted."],
       ["format", "(n: number) => string", "1,234", "How numbers are written."],
     ]],
+    ["scatter-chart", "Scatter chart", "Points on two scales, to see if one number follows the other.", [
+      ["series", "{ label, points: { x, y, label? }[] }[]", "required", "Up to four groups of points."],
+      ["xLabel, yLabel", "string", "required", "Names of the two scales."],
+      ["formatX, formatY", "(value: number) => string", "1,234", "How numbers are written."],
+      ["height", "number", "280", "Height in px."],
+    ]],
+    ["funnel-chart", "Funnel chart", "How many people are left after each step.", [
+      ["data", "{ label, value }[]", "required", "The steps, in order."],
+      ["format", "(value: number) => string", "1,234", "How numbers are written."],
+      ["height", "number", "180", "Height of the shapes in px."],
+    ]],
+    ["candlestick-chart", "Candlestick chart", "Where a price opened, closed, and how far it moved.", [
+      ["data", "{ label, open, high, low, close }[]", "required", "One candle each. Filled means the price fell."],
+      ["format", "(value: number) => string", "1,234", "How prices are written."],
+      ["height", "number", "260", "Height in px."],
+    ]],
+    ["treemap", "Treemap", "Parts of a whole as tiles. A bigger tile is a bigger part.", [
+      ["data", "{ label, value }[]", "required", "Values above zero."],
+      ["format", "(value: number) => string", "1,234", "How numbers are written."],
+      ["height", "number", "280", "Height in px."],
+    ]],
+    ["waterfall-chart", "Waterfall chart", "How a number went up and down on its way to the total.", [
+      ["data", "{ label, value, total? }[]", "required", "Changes. A bar with total shows the sum so far."],
+      ["format", "(value: number) => string", "1,234", "How numbers are written."],
+      ["height", "number", "260", "Height in px."],
+    ]],
+    ["bullet-chart", "Bullet chart", "A result, its target, and what counts as good.", [
+      ["value, target, max", "number", "required", "The result, the goal and the end of the scale."],
+      ["label", "string", "required", "What is measured."],
+      ["bands", "number[]", "[]", "Values where the background gets lighter."],
+      ["format", "(value: number) => string", "1,234", "How numbers are written."],
+    ]],
+    ["cohort-table", "Cohort table", "How many people came back, month after month.", [
+      ["data", "{ label, size, values }[]", "required", "values are percentages, the first one for month 1."],
+      ["unit", "string", '"Month"', "What each column counts."],
+    ]],
+    ["usage-bar", "Usage bar", "What fills up a limit, in one bar.", [
+      ["items", "{ label, value }[]", "required", "Up to four parts."],
+      ["max", "number", "required", "The limit."],
+      ["label", "string", "required", "What is being used."],
+      ["format", "(value: number) => string", "1,234", "How numbers are written."],
+    ]],
+  ]),
+  ...g("Commerce", [
+    ["product-card", "Product card", "A product with its picture, price and a button that says it worked.", [
+      ["name, image", "string", "required", "The name is also the text for the picture."],
+      ["price, oldPrice", "ReactNode", "none", "oldPrice is struck through."],
+      ["note", "ReactNode", "none", "Small line under the name."],
+      ["badge", "ReactNode", "none", "Sits on the picture."],
+      ["onAdd", "() => void | Promise<void>", "none", "Shows the add button. Waits if it returns a promise."],
+      ["saved / defaultSaved / onSavedChange", "boolean, (saved) => void", "false", "State of the heart."],
+    ]],
+    ["cart", "Cart", "What is in the bag, with amounts, removal and the total.", [
+      ["items", "{ id, name, price, quantity, image?, note? }[]", "required", "Price of one piece."],
+      ["onItemsChange", "(items) => void", "required", "Gives the items after a change."],
+      ["format", "(value: number) => string", "required", "How money is written."],
+      ["extras", "{ label, value }[]", "[]", "Delivery, tax or a discount. Added to the total."],
+      ["children", "ReactNode", "none", "The button at the end."],
+    ]],
+    ["ticket", "Ticket", "A ticket with a part to tear off.", [
+      ["title", "ReactNode", "required", "The event."],
+      ["details", "{ label, value }[]", "required", "Date, gate, seat and so on."],
+      ["stub", "ReactNode", "required", "Goes on the part to tear off, such as a barcode."],
+      ["torn", "boolean", "false", "Tears the stub away."],
+    ]],
+    ["rating-breakdown", "Rating breakdown", "The average and how many gave each number of stars.", [
+      ["counts", "number[]", "required", "Five numbers, for five stars down to one."],
+      ["value / onValueChange", "number | null, (stars) => void", "none", "Makes the rows buttons, to filter reviews."],
+    ]],
+    ["feature-table", "Feature table", "Plans next to each other, with what each one has.", [
+      ["plans", "{ id, name, price?, action? }[]", "required", "One column each."],
+      ["groups", "{ title, rows: { label, values } }[]", "required", "values has one entry per plan: true, false or text."],
+      ["featured", "string", "none", "id of the plan that stands out."],
+    ]],
+  ]),
+  ...g("AI", [
+    ["thinking", "Thinking", "What the model is working on. Folds away when the answer is ready.", [
+      ["busy", "boolean", "false", "Opens it and counts the seconds."],
+      ["seconds", "number", "counted", "How long it took, if you saved it."],
+      ["children", "ReactNode", "required", "ThinkingStep items or text."],
+      ["ThinkingStep state", '"done" | "busy"', '"done"', "Mark of one step."],
+    ]],
+    ["tool-call", "Tool call", "A tool the model used, with what went in and what came out.", [
+      ["name", "string", "required", "Name of the tool."],
+      ["state", '"running" | "done" | "failed" | "ask"', "required", "ask shows two buttons."],
+      ["input, output", "unknown", "none", "Shown as text or JSON."],
+      ["onAllow, onDeny", "() => void", "none", "Run from the buttons."],
+    ]],
+    ["citation", "Citation", "A small number in the text that shows its source.", [
+      ["index", "number", "required", "The number."],
+      ["title, url", "string", "required", "The source. Only http and https links open."],
+      ["quote", "string", "none", "The words it came from."],
+    ]],
   ]),
   ...g("Feedback", [
     ["alert", "Alert", "A message that stays on the page.", [
@@ -590,6 +742,30 @@ export const components = [
       ["icon", "ReactNode", "none", "Icon on the left."],
       ["children", "ReactNode", "none", "Buttons."],
     ]],
+    ["banner", "Banner", "One line across the top for news that concerns everyone.", [
+      ["children", "ReactNode", "required", "The message."],
+      ["action", "ReactNode", "none", "A link or a small button."],
+      ["onClose", "() => void", "none", "Shows the close button."],
+      ["lit", "boolean", "false", "Orange instead of black, for something urgent."],
+    ]],
+    ["poll", "Poll", "One question. The results show once you voted.", [
+      ["question", "string", "required", "What you ask."],
+      ["options", "{ id, label, votes }[]", "required", "Votes without the one of this person."],
+      ["value / defaultValue", "string", "none", "id this person voted for."],
+      ["onValueChange", "(id: string) => void", "none", "Runs on a vote."],
+      ["closed", "boolean", "false", "Shows the results and takes no votes."],
+    ]],
+    ["checklist", "Checklist", "First steps, with how many are done.", [
+      ["title", "string", "required", "Name of the list."],
+      ["steps", "{ id, title, text?, action? }[]", "required", "text and action show when the step is open."],
+      ["done", "string[]", "required", "ids of the finished steps."],
+      ["onDoneChange", "(done: string[]) => void", "required", "Runs when a step is checked."],
+    ]],
+    ["feedback-widget", "Feedback widget", "A button that asks how it went, with a face and a few words.", [
+      ["onSend", "(feedback: { mood, text }) => void | Promise<void>", "required", "mood is 1 to 4. If the promise fails, the text stays."],
+      ["label", "string", '"Feedback"', "Text of the button."],
+      ["question", "string", '"How was it?"', "Title of the form."],
+    ]],
   ]),
   ...g("Overlays", [
     ["dialog", "Dialog", "A window on top of the page that needs an answer."],
@@ -608,6 +784,41 @@ export const components = [
     ["context-menu", "Context menu", "Actions on right click or long press."],
     ["menubar", "Menubar", "File, Edit, View: menus in a row, like a desktop app."],
     ["command", "Command menu", "Search for a page or an action from the keyboard."],
+    ["notification-center", "Notification center", "A bell with a count, and the list behind it.", [
+      ["items", "{ id, title, text?, time, read?, icon? }[]", "required", "Newest first."],
+      ["onItemsChange", "(items) => void", "required", "Runs when items are read."],
+      ["onOpenItem", "(id: string) => void", "none", "Runs when one is picked."],
+    ]],
+    ["cookie-consent", "Cookie consent", "Asks once, and saying no is as easy as saying yes.", [
+      ["groups", "{ id, label, text, required? }[]", "required", "Kinds of cookies. Required ones cannot be turned off."],
+      ["onSave", "(allowed: string[]) => void", "required", "ids that are allowed. Save them and hide the box."],
+      ["children", "ReactNode", "a short text", "What the box says."],
+    ]],
+    ["tour", "Tour", "Shows a new person around, one part of the page at a time.", [
+      ["steps", "{ target, title, text }[]", "required", "target is a CSS selector."],
+      ["step", "number | null", "required", "The step on show. null hides the tour."],
+      ["onStepChange", "(step: number | null) => void", "required", "Runs on next, back and close."],
+    ]],
+    ["bottom-sheet", "Bottom sheet", "A panel from below that you pull up, or push away.", [
+      ["snaps", "number[]", "[0.5, 0.9]", "Heights it rests at, as parts of the screen."],
+      ["title", "string", "required", "Name of the sheet."],
+      ["open / onOpenChange", "boolean, (open) => void", "inner state", "From BottomSheet, for your own state."],
+    ]],
+    ["floating-window", "Floating window", "A small window you can move, resize and fold.", [
+      ["title", "string", "required", "Text in the bar."],
+      ["defaultPosition", "{ x, y }", "{ x: 16, y: 16 }", "Inside the nearest positioned parent."],
+      ["defaultSize", "{ width, height }", "{ width: 280, height: 200 }", "Size in px."],
+      ["onClose", "() => void", "none", "Shows the close button."],
+    ]],
+    ["selection-toolbar", "Selection toolbar", "Buttons that show up over the words you select.", [
+      ["actions", "{ label, icon, onPick }[]", "required", "onPick gets the selected text."],
+      ["children", "ReactNode", "required", "The text it works on."],
+    ]],
+    ["radial-menu", "Radial menu", "Actions in a circle, all equally close.", [
+      ["label", "string", "required", "Name of the button."],
+      ["items", "{ label, icon, onPick }[]", "required", "Three to eight actions."],
+      ["radius", "number", "84", "Distance from the middle in px."],
+    ]],
   ]),
   ...g("Navigation", [
     ["tabs", "Tabs", "Switch between views in the same place."],
@@ -651,6 +862,46 @@ export const components = [
       ["filters", "{ id: string; label: string }[]", "[]", "Filters that are on now."],
       ["onRemove", "(id: string) => void", "none", "Runs when a filter is removed."],
       ["children", "ReactNode", "none", "Menus on the right."],
+    ]],
+    ["dock", "Dock", "A row of apps that grow under the pointer.", [
+      ["items", "{ label, icon, href?, onPick?, active? }[]", "required", "active puts a light under it."],
+      ["size", "number", "48", "Size of an icon in px."],
+      ["grow", "number", "22", "How many px it gains at most."],
+    ]],
+    ["bottom-nav", "Bottom navigation", "The main places of a phone app, within reach of the thumb.", [
+      ["items", "{ id, label, icon, count? }[]", "required", "Three to five places."],
+      ["value / defaultValue", "string", "first item", "id of the place you are in."],
+      ["onValueChange", "(id: string) => void", "none", "Runs when another one is picked."],
+    ]],
+    ["table-of-contents", "Table of contents", "Headings of a long page, with a mark on the one you are reading.", [
+      ["items", "{ id, label, level? }[]", "required", "id of each heading. level 2 is set in."],
+      ["container", "RefObject<HTMLElement>", "the page", "Pass it if the text scrolls inside a box."],
+    ]],
+    ["account-switcher", "Account switcher", "Which shop or team you are in, and a way to another one.", [
+      ["accounts", "{ id, name, detail?, avatar? }[]", "required", "Everything you can switch to."],
+      ["value / defaultValue", "string", "first account", "id of the current one."],
+      ["onValueChange", "(id: string) => void", "none", "Runs on a switch."],
+      ["children", "ReactNode", "none", "More DropdownMenuItem rows, such as Add a shop."],
+    ]],
+    ["editor-tabs", "Editor tabs", "Open files in a row, with a dot for what is not saved.", [
+      ["tabs", "{ id, label, changed? }[]", "required", "The open files."],
+      ["value", "string", "required", "id of the one on show."],
+      ["onValueChange", "(id: string) => void", "required", "Runs when another tab is picked."],
+      ["onClose", "(id: string) => void", "none", "Runs from the cross, a middle click or Delete."],
+      ["onAdd", "() => void", "none", "Shows the plus."],
+    ]],
+    ["mega-menu", "Mega menu", "A menu bar that opens wide panels.", [
+      ["MegaMenuItem label", "string", "required", "Text in the bar."],
+      ["MegaMenuItem href", "string", "none", "Makes it a plain link without a panel."],
+      ["MegaMenuLink", "title, text?, icon?, href", "required", "One entry of a panel."],
+    ]],
+    ["scroll-area", "Scroll area", "A box that scrolls with a thin bar that looks the same everywhere.", [
+      ["orientation", '"vertical" | "horizontal" | "both"', '"vertical"', "Which way it scrolls."],
+      ["type", '"auto" | "always" | "hover" | "scroll"', '"auto"', "When the bar shows."],
+    ]],
+    ["swipe-row", "Swipe row", "A row that slides aside and shows what you can do with it.", [
+      ["actions", "{ label, icon, onPick, danger? }[]", "required", "Behind the row, on the right."],
+      ["children", "ReactNode", "required", "The row."],
     ]],
   ]),
 ]

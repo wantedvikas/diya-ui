@@ -7,12 +7,13 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 export function ThemeToggle() {
   const [mode, setMode] = useState("")
-  // The home page has two of these, so both listen for a change.
+  // Other controls change the theme too, such as the second toggle on the home page, so this one watches the class.
   useEffect(() => {
     const read = () => setMode(document.documentElement.classList.contains("dark") ? "dark" : "light")
     read()
-    window.addEventListener("theme", read)
-    return () => window.removeEventListener("theme", read)
+    const watch = new MutationObserver(read)
+    watch.observe(document.documentElement, { attributeFilter: ["class"] })
+    return () => watch.disconnect()
   }, [])
   return (
     <ToggleGroup
@@ -24,7 +25,6 @@ export function ThemeToggle() {
         if (!next) return
         localStorage.setItem("theme", next)
         document.documentElement.classList.toggle("dark", next === "dark")
-        window.dispatchEvent(new Event("theme"))
       }}
     >
       <ToggleGroupItem value="light" aria-label="Light" className="px-2">

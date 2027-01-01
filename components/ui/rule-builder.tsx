@@ -79,7 +79,7 @@ export function RuleBuilder({
       {current.rules.map((rule, i) => {
         const field = fields.find((f) => f.name === rule.field) ?? fields[0]
         return (
-          <div key={i} role="group" aria-label={`Rule ${i + 1}`} className="grid animate-fade-in grid-cols-[1fr_1fr_auto] items-center gap-2.5 sm:grid-cols-[1fr_1fr_1.2fr_auto]">
+          <div key={i} role="group" aria-label={`Rule ${i + 1}`} className="grid animate-fade-in grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)_auto]">
             <Pick label="Field" options={fields.map((f) => f.name)} value={rule.field} onChange={(name) => edit(i, fresh(name))} />
             <Pick label="Test" options={Object.keys(tests[field.type])} value={rule.is} onChange={(is) => edit(i, { ...rule, is })} />
             <div className="max-sm:col-span-2 max-sm:row-start-2">

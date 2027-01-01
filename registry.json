@@ -2388,6 +2388,221 @@
       ]
     },
     {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "A table that sorts, selects and turns pages by itself.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/checkbox",
+        "wantedvikas/diya-ui/pagination",
+        "wantedvikas/diya-ui/table"
+      ],
+      "files": [
+        {
+          "path": "components/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spreadsheet",
+      "type": "registry:ui",
+      "title": "Spreadsheet",
+      "description": "Cells to type in, with formulas such as =SUM(B2:B5).",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/spreadsheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban",
+      "description": "Cards you drag from column to column, or move with the arrow keys.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/kanban.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gantt",
+      "type": "registry:ui",
+      "title": "Gantt chart",
+      "description": "Tasks on a calendar, with how far each one is.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/gantt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event calendar",
+      "description": "A month with what happens on each day.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/event-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "day-schedule",
+      "type": "registry:ui",
+      "title": "Day schedule",
+      "description": "One day by the hour. Things at the same time sit side by side.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/day-schedule.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "org-chart",
+      "type": "registry:ui",
+      "title": "Org chart",
+      "description": "Who works with whom, as a tree.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/avatar"
+      ],
+      "files": [
+        {
+          "path": "components/ui/org-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description list",
+      "description": "The facts about one thing, as names and values.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/copy-button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/description-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:ui",
+      "title": "JSON viewer",
+      "description": "Data you can open level by level.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/copy-button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/json-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "diff-viewer",
+      "type": "registry:ui",
+      "title": "Diff viewer",
+      "description": "What changed between two texts, line by line.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/diff-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer",
+      "type": "registry:ui",
+      "title": "Log viewer",
+      "description": "Log lines with search and levels. Stays at the end while new ones come in.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/input-group",
+        "wantedvikas/diya-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/ui/log-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "virtual-list",
+      "type": "registry:ui",
+      "title": "Virtual list",
+      "description": "Thousands of rows, of which only the visible ones are drawn.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/virtual-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "line-chart",
       "type": "registry:ui",
       "title": "Line chart",
@@ -2501,6 +2716,289 @@
       "files": [
         {
           "path": "components/ui/heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scatter-chart",
+      "type": "registry:ui",
+      "title": "Scatter chart",
+      "description": "Points on two scales, to see if one number follows the other.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/scatter-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:ui",
+      "title": "Funnel chart",
+      "description": "How many people are left after each step.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/funnel-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "candlestick-chart",
+      "type": "registry:ui",
+      "title": "Candlestick chart",
+      "description": "Where a price opened, closed, and how far it moved.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/candlestick-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "treemap",
+      "type": "registry:ui",
+      "title": "Treemap",
+      "description": "Parts of a whole as tiles. A bigger tile is a bigger part.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/treemap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:ui",
+      "title": "Waterfall chart",
+      "description": "How a number went up and down on its way to the total.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/waterfall-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bullet-chart",
+      "type": "registry:ui",
+      "title": "Bullet chart",
+      "description": "A result, its target, and what counts as good.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bullet-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cohort-table",
+      "type": "registry:ui",
+      "title": "Cohort table",
+      "description": "How many people came back, month after month.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/cohort-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "usage-bar",
+      "type": "registry:ui",
+      "title": "Usage bar",
+      "description": "What fills up a limit, in one bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/usage-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "product-card",
+      "type": "registry:ui",
+      "title": "Product card",
+      "description": "A product with its picture, price and a button that says it worked.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/product-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cart",
+      "type": "registry:ui",
+      "title": "Cart",
+      "description": "What is in the bag, with amounts, removal and the total.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/number-input"
+      ],
+      "files": [
+        {
+          "path": "components/ui/cart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ticket",
+      "type": "registry:ui",
+      "title": "Ticket",
+      "description": "A ticket with a part to tear off.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ticket.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating-breakdown",
+      "type": "registry:ui",
+      "title": "Rating breakdown",
+      "description": "The average and how many gave each number of stars.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/rating"
+      ],
+      "files": [
+        {
+          "path": "components/ui/rating-breakdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "feature-table",
+      "type": "registry:ui",
+      "title": "Feature table",
+      "description": "Plans next to each other, with what each one has.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/feature-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thinking",
+      "type": "registry:ui",
+      "title": "Thinking",
+      "description": "What the model is working on. Folds away when the answer is ready.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/thinking.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "description": "A tool the model used, with what went in and what came out.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tool-call.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "citation",
+      "type": "registry:ui",
+      "title": "Citation",
+      "description": "A small number in the text that shows its source.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/ui/citation.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2623,6 +3121,81 @@
       "files": [
         {
           "path": "components/ui/inline-cta.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "One line across the top for news that concerns everyone.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "poll",
+      "type": "registry:ui",
+      "title": "Poll",
+      "description": "One question. The results show once you voted.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/poll.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checklist",
+      "type": "registry:ui",
+      "title": "Checklist",
+      "description": "First steps, with how many are done.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checklist.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "feedback-widget",
+      "type": "registry:ui",
+      "title": "Feedback widget",
+      "description": "A button that asks how it went, with a face and a few words.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/popover",
+        "wantedvikas/diya-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "components/ui/feedback-widget.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2813,6 +3386,135 @@
       "files": [
         {
           "path": "components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Notification center",
+      "description": "A bell with a count, and the list behind it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/popover",
+        "wantedvikas/diya-ui/tabs"
+      ],
+      "files": [
+        {
+          "path": "components/ui/notification-center.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cookie-consent",
+      "type": "registry:ui",
+      "title": "Cookie consent",
+      "description": "Asks once, and saying no is as easy as saying yes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button",
+        "wantedvikas/diya-ui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/ui/cookie-consent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Tour",
+      "description": "Shows a new person around, one part of the page at a time.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tour.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "registry:ui",
+      "title": "Bottom sheet",
+      "description": "A panel from below that you pull up, or push away.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bottom-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "floating-window",
+      "type": "registry:ui",
+      "title": "Floating window",
+      "description": "A small window you can move, resize and fold.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/floating-window.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "selection-toolbar",
+      "type": "registry:ui",
+      "title": "Selection toolbar",
+      "description": "Buttons that show up over the words you select.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/selection-toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radial-menu",
+      "type": "registry:ui",
+      "title": "Radial menu",
+      "description": "Actions in a circle, all equally close.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radial-menu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3012,6 +3714,145 @@
       ]
     },
     {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "A row of apps that grow under the pointer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bottom-nav",
+      "type": "registry:ui",
+      "title": "Bottom navigation",
+      "description": "The main places of a phone app, within reach of the thumb.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bottom-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:ui",
+      "title": "Table of contents",
+      "description": "Headings of a long page, with a mark on the one you are reading.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/table-of-contents.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "account-switcher",
+      "type": "registry:ui",
+      "title": "Account switcher",
+      "description": "Which shop or team you are in, and a way to another one.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme",
+        "wantedvikas/diya-ui/avatar",
+        "wantedvikas/diya-ui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/ui/account-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "editor-tabs",
+      "type": "registry:ui",
+      "title": "Editor tabs",
+      "description": "Open files in a row, with a dot for what is not saved.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/editor-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mega-menu",
+      "type": "registry:ui",
+      "title": "Mega menu",
+      "description": "A menu bar that opens wide panels.",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/mega-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll area",
+      "description": "A box that scrolls with a thin bar that looks the same everywhere.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swipe-row",
+      "type": "registry:ui",
+      "title": "Swipe row",
+      "description": "A row that slides aside and shows what you can do with it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "wantedvikas/diya-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/ui/swipe-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-parts",
       "type": "registry:ui",
       "title": "Chart parts",
@@ -3047,7 +3888,7 @@
       "name": "all",
       "type": "registry:block",
       "title": "Every Diya UI component",
-      "description": "All 153 components in one go.",
+      "description": "All 200 components in one go.",
       "dependencies": [
         "class-variance-authority",
         "radix-ui",
@@ -3535,6 +4376,54 @@
           "type": "registry:ui"
         },
         {
+          "path": "components/ui/data-table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/spreadsheet.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/kanban.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/gantt.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/event-calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/day-schedule.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/org-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/description-list.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/json-viewer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/diff-viewer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/log-viewer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/virtual-list.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "components/ui/line-chart.tsx",
           "type": "registry:ui"
         },
@@ -3563,6 +4452,70 @@
           "type": "registry:ui"
         },
         {
+          "path": "components/ui/scatter-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/funnel-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/candlestick-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/treemap.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/waterfall-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/bullet-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/cohort-table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/usage-bar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/product-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/cart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/ticket.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/rating-breakdown.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/feature-table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/thinking.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/tool-call.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/citation.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "components/ui/alert.tsx",
           "type": "registry:ui"
         },
@@ -3588,6 +4541,22 @@
         },
         {
           "path": "components/ui/inline-cta.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/banner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/poll.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/checklist.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/feedback-widget.tsx",
           "type": "registry:ui"
         },
         {
@@ -3628,6 +4597,34 @@
         },
         {
           "path": "components/ui/command.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/notification-center.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/cookie-consent.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/tour.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/bottom-sheet.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/floating-window.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/selection-toolbar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/radial-menu.tsx",
           "type": "registry:ui"
         },
         {
@@ -3672,6 +4669,38 @@
         },
         {
           "path": "components/ui/filter-bar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/dock.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/bottom-nav.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/table-of-contents.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/account-switcher.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/editor-tabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/mega-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/swipe-row.tsx",
           "type": "registry:ui"
         },
         {

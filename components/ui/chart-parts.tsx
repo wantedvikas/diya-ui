@@ -9,15 +9,15 @@ export type ChartSeries = { key: string; label: string }
 
 export const plain = (n: number) => n.toLocaleString("en-US")
 
-/** Round numbers that cover the data and always include zero. */
-export function ticks(values: number[], count = 4) {
-  const low = Math.min(0, ...values)
-  const high = Math.max(0, ...values)
+/** Round numbers that cover the data. They include zero, unless zero is false. */
+export function ticks(values: number[], count = 4, zero = true) {
+  const low = Math.min(...(zero ? [0] : []), ...values)
+  const high = Math.max(...(zero ? [0] : []), ...values)
   const rough = (high - low || 1) / count
   const power = 10 ** Math.floor(Math.log10(rough))
   const step = [1, 2, 2.5, 5, 10].find((n) => n * power >= rough)! * power
   const first = Math.floor(low / step)
-  const last = Math.ceil(high / step) || 1
+  const last = Math.max(Math.ceil(high / step), first + 1)
   return Array.from({ length: last - first + 1 }, (_, i) => Number(((first + i) * step).toFixed(10)))
 }
 
