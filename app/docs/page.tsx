@@ -53,8 +53,10 @@ export default function Page() {
       </Section>
 
       <Section id="add" title="2. Add a component">
-        <p>Run this in the same folder. If it asks to replace <code className="font-mono text-sm">button.tsx</code>, say yes: a new project starts with the plain shadcn/ui button.</p>
-        <p>The files come straight from the <a href={repo} className={link}>GitHub repository</a>. The first one you add also brings the theme: the colours for light and dark, and the shadows. It replaces the colours shadcn/ui put in your CSS file.</p>
+        <p>Add the theme first, in the same folder: the colours for light and dark, and the shadows. It replaces the colours shadcn/ui put in your CSS file.</p>
+        <PackageManager exec="shadcn@latest add wantedvikas/diya-ui/theme" />
+        <p>Then add a component. If it asks to replace <code className="font-mono text-sm">button.tsx</code>, say yes: a new project starts with the plain shadcn/ui button.</p>
+        <p>The files come straight from the <a href={repo} className={link}>GitHub repository</a>.</p>
         <PackageManager exec="shadcn@latest add wantedvikas/diya-ui/button" />
         <p>Or add all {count} at once. If you already have files with the same names, it asks before it replaces them.</p>
         <PackageManager exec="shadcn@latest add wantedvikas/diya-ui/all" />

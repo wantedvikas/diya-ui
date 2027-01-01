@@ -28,7 +28,13 @@ npx shadcn@latest init -t next -n my-app -d
 cd my-app
 ```
 
-Then add a component. It is read straight from this repository. The first one also brings the theme, which replaces the colours in your CSS file. If it asks to replace `button.tsx`, say yes.
+Add the theme first. It replaces the colours in your CSS file.
+
+```bash
+npx shadcn@latest add wantedvikas/diya-ui/theme
+```
+
+Then add a component. It is read straight from this repository. If it asks to replace `button.tsx`, say yes.
 
 ```bash
 npx shadcn@latest add wantedvikas/diya-ui/button
